@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>総探の評価を見直す</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday learning: an on-demand worksheet that reads like the instructor's own slides
+   IDEA   the lecture deck itself: navy titles with a blue triangle, blue tab-headed boxes, robot speech bubbles
+   PICTURE the school's evaluation fact table, sorted live; a dartboard drawing for validity and reliability
+   COLOUR white ground, navy ink, azure tabs, one coral accent for "your answer"
+   TYPE   Noto Sans JP 900 for titles, 400/500 for text
+   LAYOUT entry card first; then one calm column up to 980px with a sticky step bar and save status */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1620);--ink:light-dark(#1b2a41,#e5ecf4);--sub:light-dark(#566579,#a6b3c2);--line:light-dark(#d5dde7,#2b3a4d);--tab:light-dark(#1f9fe0,#3aa9e6);--deep:light-dark(#1764b5,#6cb6f0);--soft:light-dark(#eef6fd,#16263a);--acc:light-dark(#d9533b,#f08a73);--ok:light-dark(#1d7a4c,#5cc893);--paper:light-dark(#fafbfd,#141e2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
+header.top{border-bottom:2px solid var(--ink);padding:24px 0 16px}
+.course{font-size:14px;color:var(--sub);margin:0}
+h1{font-weight:900;font-size:clamp(26px,4.4vw,40px);line-height:1.25;margin:6px 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--sub)}
+#gate{padding:28px 0 40px}
+.gatecard{max-width:560px;border:1.5px solid var(--tab);border-radius:8px;padding:22px 20px;position:relative;margin-top:14px}
+.gatecard .tab{position:absolute;top:-14px;left:14px;background:var(--tab);color:#fff;font-weight:700;font-size:15px;padding:2px 14px;border-radius:4px}
+.err{color:var(--acc);font-size:14px;min-height:1.4em;margin:6px 0 0}
+details.resume{margin-top:16px;font-size:15px}
+details.resume summary{cursor:pointer;color:var(--deep);font-weight:500;min-height:32px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar1{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;font-size:13px;color:var(--sub);padding-top:6px}
+.bar1 b{color:var(--ink);font-weight:500}
+.links{display:flex;gap:4px;overflow-x:auto;padding:6px 0 8px}
+.links a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--line)}
+.links a.done{background:var(--soft);border-color:var(--tab)}
+section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+h2{display:flex;align-items:flex-start;gap:12px;font-weight:900;font-size:clamp(23px,3.2vw,31px);line-height:1.3;margin:0 0 6px}
+h2::before{content:"";flex:none;width:0;height:0;margin-top:.22em;border-top:.5em solid transparent;border-bottom:.5em solid transparent;border-left:.8em solid var(--deep)}
+.time{font-size:14px;font-weight:500;color:var(--sub);margin:0 0 14px}
+h3{font-size:19px;font-weight:700;margin:28px 0 8px}
+p{margin:.4em 0 .9em}
+.box{border:1.5px solid var(--tab);border-radius:6px;margin:24px 0 16px;padding:22px 18px 14px;position:relative;background:var(--bg)}
+.box>.tab{position:absolute;top:-14px;left:14px;background:var(--tab);color:#fff;font-weight:700;font-size:15px;padding:2px 14px;border-radius:4px;max-width:calc(100% - 28px)}
+ul.dia,ul.sq{list-style:none;padding:0;margin:0}
+ul.dia li,ul.sq li{position:relative;padding-left:1.3em;margin:.35em 0}
+ul.dia li::before{content:"◆";position:absolute;left:0;color:var(--deep);font-size:.8em;top:.18em}
+ul.sq li::before{content:"■";position:absolute;left:0;color:var(--ink);font-size:.8em;top:.18em}
+.kw{color:var(--deep);font-weight:700}
+.src{font-size:13px;color:var(--sub);margin-top:6px}
+.why{background:var(--paper);border-left:4px solid var(--tab);padding:10px 14px;margin:8px 0 4px}
+.why b{color:var(--deep)}
+.bot{display:flex;gap:10px;align-items:flex-end;justify-content:flex-end;margin:10px 0 4px}
+.bub{position:relative;border:1.5px solid var(--ink);background:var(--bg);padding:8px 14px;font-size:15px;max-width:560px}
+.bub::after{content:"";position:absolute;right:-9px;bottom:14px;width:14px;height:14px;background:var(--bg);border-right:1.5px solid var(--ink);border-top:1.5px solid var(--ink);transform:rotate(45deg)}
+.bot svg{flex:none;width:52px;height:60px;color:var(--ink)}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+.facts{min-width:760px}.facts td:first-child{font-weight:700;min-width:8em}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:12px 0}
+.goal div{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--paper)}
+.goal b{display:block;color:var(--deep);font-size:15px}
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.voice{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--paper)}
+.who{display:flex;align-items:center;gap:10px;font-weight:700}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
+.voice q{display:block;margin-top:6px;quotes:"「" "」"}
+.voice .from{font-size:13px;color:var(--sub);margin-top:4px}
+.grid4{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:15px;margin:10px 0}
+.grid4>div{padding:8px 10px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid4 .h{background:var(--soft);font-weight:700}
+.grid4 .c b{display:block;color:var(--deep)}
+.darts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.darts figure{margin:0;text-align:center;font-size:14px}
+.darts svg{width:100%;max-width:150px;aspect-ratio:1;display:block;margin:0 auto 4px}
+.darts figcaption b{display:block}
+.quiz{background:var(--soft);border-radius:6px;padding:12px 14px;margin-top:12px}
+.quiz .qt{font-weight:700;margin:0 0 6px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:4px;cursor:pointer}
+.opt input{margin-top:.45em;flex:none;width:18px;height:18px}
+.fb{margin-top:8px;padding:8px 10px;border-left:4px solid var(--line);font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{border-color:var(--ok)}.fb.ng{border-color:var(--acc)}
+.fb b{margin-right:6px}
+label.f{display:block;font-weight:700;margin:16px 0 4px}
+.hint{font-weight:400;font-size:14px;color:var(--sub)}
+textarea,select,input[type=text]{width:100%;font-size:16px;line-height:1.6;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,select:focus,input:focus{outline:3px solid color-mix(in srgb,var(--tab) 45%,transparent);border-color:var(--tab)}
+.cnt{text-align:right;font-size:13px;color:var(--sub)}
+.cnt.over{color:var(--acc);font-weight:700}
+.sort td select{min-width:8.5em;padding:6px}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin:14px 0}
+.tg{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.tg h4{margin:0 0 6px;font-size:15px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bar i{display:block;height:14px;background:var(--tab);border-radius:2px;transition:width .3s}
+.bar i.z{background:var(--acc);width:3px!important}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.counter{border:2px solid var(--acc);border-radius:6px;padding:12px 14px;margin:12px 0;display:none}
+.counter.show{display:block}
+.counter .who{color:var(--acc)}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin:12px 0}
+.ba>div{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.ba h4{margin:0 0 6px;font-size:15px}
+.ba .after{border-color:var(--acc)}
+.ba dl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 10px;font-size:15px}
+.ba dt{color:var(--sub)}
+.ba dd{margin:0;white-space:pre-wrap}
+.echo{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;white-space:pre-wrap;font-size:15px;color:var(--sub)}
+.btn{font-weight:700;font-size:16px;font-family:inherit;min-height:44px;padding:8px 18px;border-radius:6px;border:1.5px solid var(--deep);background:var(--deep);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--deep)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.next{display:flex;justify-content:flex-end;margin:18px 0 6px}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--sub)}
+.check{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.check span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.check span.ok{border-color:var(--ok);color:var(--ok)}
+.receipt{border:2px solid var(--ok);border-radius:6px;padding:12px 14px;margin:12px 0;display:none}
+.receipt.show{display:block}.receipt.err{border-color:#c4472f}
+[hidden]{display:none!important}
+footer{padding:28px 0 60px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.bar{grid-template-columns:6em minmax(0,1fr) 1.6em}.bot svg{width:40px;height:46px}.darts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4{grid-template-columns:4.2em minmax(0,1fr) minmax(0,1fr);font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<style>
+.fict{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:0 8px;border-radius:4px}
+.fictbox{border:2px solid var(--acc);border-radius:6px;padding:10px 14px;margin:12px 0;background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.fictbox b{color:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 6px}
+.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.banner{background:var(--acc);color:#fff;padding:8px 0;font-size:14px}
+.banner .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.banner button{font:inherit;font-weight:700;background:#fff;color:var(--acc);border:0;border-radius:6px;min-height:40px;padding:4px 14px;cursor:pointer}
+.savehere{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;margin:20px 0 8px;font-size:14px;color:var(--sub)}
+.vsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.vsel label{display:block;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;background:var(--paper)}
+.vsel label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.vsel input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.vsel q{display:block;margin-top:4px;font-size:15px;quotes:"「" "」"}
+.resp{border:1.5px solid var(--acc);border-radius:6px;padding:12px 14px;margin:14px 0}
+.resp .who{margin-bottom:4px}
+.resp q{display:block;font-size:14px;color:var(--sub);quotes:"「" "」";margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips label{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;cursor:pointer;min-height:34px}
+.chips label:has(input:checked){border-color:var(--deep);background:var(--soft);color:var(--deep);font-weight:700}
+.chips input{width:16px;height:16px;margin:0}
+.ro textarea,.ro select,.ro input{background:var(--paper)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="course">教育課程と総合的な学習の時間　オンデマンド課題</p>
+<h1>総合的な探究の時間の評価を見直そう</h1>
+<div class="meta"><span>目安：100分（何回かに分けて取り組めます）</span><span>提出締切：<span id="dl"></span></span></div>
+</div></header>
+
+<div id="gate" class="wrap">
+<div class="gatecard"><span class="tab">はじめに入力してください</span>
+<label class="f" for="sid">学籍番号</label><input type="text" id="sid" autocomplete="off" placeholder="例：25A1234567B">
+<label class="f" for="fac">学部</label>
+<select id="fac"><option value="">選ぶ</option><option>文学部</option><option>法学部</option><option>経済学部</option><option>商学部</option><option>理工学部</option><option>総合政策学部</option><option>国際経営学部</option><option>国際情報学部</option><option>その他</option></select>
+<label class="f" for="sname">氏名</label><input type="text" id="sname" autocomplete="off">
+<p class="err" id="gateErr" aria-live="polite"></p>
+<div class="btns"><button class="btn" id="startBtn" type="button">課題をはじめる</button><button class="btn ghost" id="previewBtn" type="button">先に問題だけ見る</button></div>
+<p class="note">入力した内容は、この端末のブラウザに自動で下書き保存されます。同じ端末なら、閉じても続きから再開できます。「先に問題だけ見る」では、入力しても保存されません。</p>
+<details class="resume"><summary>別の端末で書いた続きから再開する</summary>
+<p class="note">前の端末の「別の端末で続ける」で表示された続きのコードを貼り付けてください。</p>
+<textarea id="resumeCode" style="min-height:70px"></textarea>
+<div class="btns"><button class="btn ghost" id="resumeBtn" type="button">コードから再開</button></div>
+</details>
+</div>
+</div>
+
+<div id="app" hidden>
+<div class="banner" id="previewBar" hidden><div class="wrap"><span>問題を見るだけのモードです。入力した内容は保存されず、提出もできません。</span><button type="button" id="toGate">取り組みをはじめる</button></div></div>
+<nav class="steps" aria-label="課題の流れ"><div class="wrap">
+<div class="bar1"><span><b id="who"></b></span><span id="saveState" aria-live="polite">下書き未保存</span></div>
+<div class="bar1" style="padding-top:2px"><span id="progTxt">進み具合 0%</span></div>
+<div class="prog"><i id="progBar"></i></div>
+<div class="links" id="nav"><a href="#aim">ねらい</a><a href="#intro">サンプル野高校</a><a href="#first">最初の見立て</a><a href="#learn">学ぶ</a><a href="#s1">Step1</a><a href="#s2">Step2</a><a href="#wrapup">まとめ</a><a href="#submit">提出</a></div>
+</div></nav>
+
+<main class="wrap">
+<section id="aim">
+<h2>この課題のねらい</h2>
+<p class="time">3分</p>
+<p>これまでの授業では、大分県立由布高等学校の事例をもとに、総合的な探究の時間の<span class="kw">全体計画</span>や<span class="kw">年間指導計画</span>を分析してきました。全体計画には、目標、内容、学習活動、指導方法、指導体制、<span class="kw">学習の評価</span>の6つの要素がありましたね。</p>
+<p>今回は、6つ目の「学習の評価」に焦点を当てます。由布高等学校の事例をアレンジした<span class="fict">架空の学校</span>「<span class="kw">サンプル野高校</span>」を題材に、<span class="kw">どのような評価方法を組み合わせるとよいか</span>を考えていきます。</p>
+<div class="box"><span class="tab">この課題を終えたとき、できるようになってほしいこと</span>
+<div class="goal">
+<div><b>1　選べる</b>総合的な探究の時間において、評価に関する知識として正しいものを選んだり、目的に応じた評価を選んだりすることができる</div>
+<div><b>2　分析できる</b>ある学校の評価のやり方を、学んだ考え方を使って分析し、課題を見つけられる</div>
+<div><b>3　提案できる</b>学校の中の立場の違う声をふまえて、評価方法の組み合わせを改善する案を出せる</div>
+</div></div>
+<div class="bot"><div class="bub">みなさんが高校で書いた振り返りシート、そのあとどうなったか覚えてる？今日は評価を「受ける側」ではなく「つくる側」で考えてみよう。</div><svg viewBox="0 0 52 60" aria-hidden="true"><use href="#robot"/></svg></div>
+<h3>今日の流れ</h3>
+<div class="scroll"><table>
+<thead><tr><th>パート</th><th>目安</th><th>すること</th></tr></thead>
+<tbody>
+<tr><td>サンプル野高校を知る</td><td>7分</td><td>学校の目標、3年間の活動、いまの評価方法、学校の中の声を読む</td></tr>
+<tr><td>最初の見立て</td><td>5分</td><td>いまの評価方法について、学ぶ前に思ったことを書く</td></tr>
+<tr><td>学ぶ</td><td>25分</td><td>評価を見直すための5つの考え方（概念カード）と確認問題</td></tr>
+<tr><td>Step1</td><td>20分</td><td>考え方を使って評価方法を仕分け、この学校の課題を見つける</td></tr>
+<tr><td>Step2</td><td>35分</td><td>応えたい声を選び、学んだキーワードを使って改善案を書く</td></tr>
+<tr><td>まとめ・提出</td><td>5分</td><td>最初の見立てと見比べて一文でまとめ、提出する</td></tr>
+</tbody></table></div>
+<div class="savehere"></div>
+</section>
+
+<section id="intro">
+<h2>サンプル野高校を知ろう</h2>
+<p class="time">7分</p>
+<div class="fictbox"><b>サンプル野高校は架空の学校です。</b>大分県立由布高等学校の公開資料（令和3年度 総合的な探究の時間 全体計画・年間指導計画）をもとに、地域名を「サンプル市」に変えるなど、授業用に改変しています。評価方法の細部と人物の声は架空で、由布高等学校の実際の運用とは異なります。</div>
+<h3>① 学校の目標</h3>
+<p>評価は、目標に照らして「どんな力が身に付いたか」を見るものです。なので、まず<span class="kw">何を育てたい学校なのか</span>を確認しておきましょう。第5回で分析した由布高等学校の目標をもとにしています。</p>
+<div class="box"><span class="tab">サンプル野高校の目標</span>
+<ul class="dia">
+<li>校訓「誠実・友愛・努力」。重点目標は（1）探究的な学び（地域課題を教材に探究的に学ぶ生徒の育成）、（2）協働（人間関係力の育成）、（3）地域貢献（未来の地域社会を生きる一員として進学力・就職力を育てる）</li>
+<li>総合的な探究の時間の目標：サンプル市の魅力を発見し課題を解決していく探究を通して、（1）探究し発表する力がキャリア形成に重要だと自覚する、（2）<span class="kw">問いを見いだし</span>、情報を整理・分析して論理的にまとめ、説得力のある提言を発表する、（3）互いのよさを生かして協働し、新たな価値を創造して進路実現に生かそうとする</li>
+</ul></div>
+<h3>② 3年間の活動の流れ（各学年35時間）</h3>
+<p>次に、その目標に向けて3年間で何をしているかです。どの時期に、どんな成果物や発表の場面があるかに注目してください。</p>
+<div class="scroll"><table>
+<thead><tr><th>学年</th><th>探究課題</th><th>主な活動</th></tr></thead>
+<tbody>
+<tr><td>1年</td><td>サンプル市の魅力や課題を見つける</td><td>地域の人への聞き取り（グループ）→ 2月に、1年間のまとめのポスターセッション</td></tr>
+<tr><td>2年</td><td>サンプル市の抱える課題を解決する方策を探る</td><td>職業調べとインターンシップ → 地域の人・市役所職員の話 → 3月に解決策のポスターセッション</td></tr>
+<tr><td>3年</td><td>自分の進路を通してサンプル市の未来にどう貢献できるかを考える</td><td>7月にプレゼン発表 → 卒業論文の作成 → 卒業論文集と発表</td></tr>
+</tbody></table></div>
+<h3>③ いまの評価方法（評価方法の一覧表）</h3>
+<p>ここからが今日の本題です。サンプル野高校では、いま、それぞれの場面で次のように評価しています。このあと何度も使うので、この表を「<span class="kw">評価方法の一覧表</span>」と呼びます。「何をもとに」と「結果をどう使っているか」の列もよく見てください。</p>
+<div class="scroll"><table class="facts"><thead><tr><th>場面</th><th>何を評価しているか</th><th>誰が</th><th>何をもとに</th><th>結果をどう使っているか</th></tr></thead><tbody class="factBody"></tbody></table></div>
+<h3>④ 学校の中の声</h3>
+<p>同じ評価方法でも、立場によって見え方や困りごとが違います。先生、生徒、地域の方の声を聞いてみましょう。</p>
+<div class="voices" id="voiceList"></div>
+<div class="savehere"></div>
+</section>
+
+<section id="first">
+<h2>最初の見立てを書いてみよう</h2>
+<p class="time">5分</p>
+<p>まだ何も学んでいない、いまの感覚で構いません。サンプル野高校の評価方法を見て、<span class="kw">あなたが思ったこと</span>を書いてください。良いと思ったところでも、気になったところでも大丈夫です。最後のまとめで、この見立てと見比べます。</p>
+<label class="f" for="first1">いちばん気になった場面</label>
+<select id="first1"></select>
+<label class="f" for="first2">いまの評価方法について思ったこと</label>
+<textarea id="first2"></textarea><div class="cnt" data-for="first2"></div>
+<div class="bot"><div class="bub">このモヤモヤに名前をつける道具が、次の「学ぶ」に出てくる5つの考え方だよ。</div><svg viewBox="0 0 52 60" aria-hidden="true"><use href="#robot"/></svg></div>
+<div class="savehere"></div>
+</section>
+
+<section id="learn">
+<h2>学ぶ：評価を見直すための5つの考え方</h2>
+<p class="time">25分（1つにつき約5分）</p>
+<p>5つの考え方を「概念カード」として順に学びます。「何を材料に見ているか」（①）、「結果をどう返しているか」（②）、「どう組み合わせるか」（③）、「組み合わせて何を見るか」（④）、「その評価は信頼できるか」（⑤）と進みます。それぞれの最後に確認問題があり、選んだ答えも記録されます。</p>
+<div id="cards"></div>
+<div class="check" id="quizCheck" aria-live="polite"></div>
+<div class="savehere"></div>
+</section>
+
+<section id="s1">
+<h2>Step1　サンプル野高校の評価方法の現状を分析しよう</h2>
+<p class="time">20分</p>
+<p>学んだ考え方を道具にして、最初の見立てを確かめていきます。評価方法の一覧表をもう一度載せておきます。</p>
+<details open><summary class="note" style="cursor:pointer">評価方法の一覧表（再掲）</summary>
+<div class="scroll"><table class="facts"><thead><tr><th>場面</th><th>何を評価しているか</th><th>誰が</th><th>何をもとに</th><th>結果をどう使っているか</th></tr></thead><tbody class="factBody"></tbody></table></div></details>
+<h3>問題1-1：評価方法を仕分ける（10分）</h3>
+<p>一覧表の8つの評価方法それぞれを、3つの見方（カード①②④）で仕分けてください。正解が1つに決まらないものもあります。迷ったら、「何をもとに」「結果をどう使っているか」を見て決めましょう。</p>
+<div class="scroll"><table class="sort">
+<thead><tr><th>評価方法</th><th>直接／間接（①）</th><th>形成的／総括的（②）</th><th>どの質を見ているか（④）</th></tr></thead>
+<tbody id="sortBody"></tbody></table></div>
+<h3>あなたの仕分けの集計</h3>
+<div class="tally" id="tally"></div>
+<h3>問題1-2：この学校の評価の課題を1つ見つける（10分）</h3>
+<p>集計から見えた、サンプル野高校の評価の課題を1つ取り上げ、概念カードを使って説明してください。使うカードは1つ以上、いくつ選んでも構いません。</p>
+<label class="f">使う概念カード <span class="hint">1つ以上。いくつ選んでも構いません</span></label>
+<div class="chips" id="kwCard"></div>
+<label class="f" for="q12why">選んだ考え方によれば、この学校は〜という点で課題だ <span class="hint">選んだカードすべてにふれて書いてください。考え方どうしが絡み合っていれば、まとめて説明して構いません</span></label>
+<textarea id="q12why"></textarea><div class="cnt" data-for="q12why"></div>
+<div class="savehere"></div>
+</section>
+
+<section id="s2">
+<h2>Step2　声に応える改善案をつくろう</h2>
+<p class="time">35分</p>
+<p>Step1で見つけた課題をふまえて、学校の中の声に応える改善案を考えます。すべての声に一度に応えるのは難しいので、まず応えたい声を選びましょう。</p>
+<h3>問題2-1：応えたい声を選ぶ <span class="hint">1人以上、3人まで</span></h3>
+<div class="vsel" id="vsel"></div>
+<p class="err" id="vselMsg" aria-live="polite"></p>
+<h3>問題2-2：それぞれの声にどう応えるか</h3>
+<p>選んだ声ごとに、<span class="kw">何を、誰が、いつ、どう変えるか</span>を書いてください。学んだキーワードを生かすことを意識しましょう。使ったキーワードにも印をつけてください。</p>
+<div id="respList"><p class="note">問題2-1で声を選ぶと、ここに記入欄が出てきます。</p></div>
+<h3>問題2-3：学校全体として、評価方法をどう直すか</h3>
+<p>2-2と重なるところがあっても構いません。サンプル野高校の評価方法を全体としてどう直したらよいか、学んだ知識を生かして書いてください。使ったキーワードを3つ以上選んでください。</p>
+<label class="f" for="q23">全体の改善案</label>
+<textarea id="q23" style="min-height:140px"></textarea><div class="cnt" data-for="q23"></div>
+<div class="chips" id="kwAll"></div>
+<div class="savehere"></div>
+</section>
+
+<section id="wrapup">
+<h2>まとめ</h2>
+<p class="time">5分</p>
+<p>最初に書いた見立てを読み返してみましょう。</p>
+<div class="echo" id="firstEcho"></div>
+<label class="f" for="q4">「サンプル野高校の評価は、これまで〜だった。これからは〜にしたい」の一文で書いてください</label>
+<textarea id="q4" style="min-height:64px"></textarea><div class="cnt" data-for="q4"></div>
+</section>
+
+<section id="submit">
+<h2>提出</h2>
+<p>未記入の欄を確かめてから提出してください。締切までは何度でも提出し直せます。<span class="kw">締切前に受け付けた最後の提出</span>が採点の対象です。</p>
+<div class="check" id="allCheck"></div>
+<div class="btns"><button class="btn" id="submitBtn" type="button">提出する</button><button class="btn ghost" id="codeBtn" type="button">別の端末で続ける</button></div>
+<div class="receipt" id="receipt" aria-live="polite"></div>
+<div id="codeBox" hidden><p class="note">このコードを、別の端末の最初の画面にある「別の端末で書いた続きから再開する」に貼り付けてください。</p><pre id="codeOut"></pre><div class="btns"><button class="btn ghost" id="codeCopy" type="button">コードをコピー</button><span class="note" id="codeMsg" aria-live="polite"></span></div></div>
+<details style="margin-top:14px"><summary class="note" style="cursor:pointer">提出される内容（教員確認用）</summary><pre id="out"></pre></details>
+<p class="note" id="sendNote">「提出する」を押すと、回答が授業の記録用スプレッドシートに送られます。受付時刻はスプレッドシートが受け取った時刻です。</p>
+</section>
+</main>
+<footer><div class="wrap">根拠資料：文部科学省『高等学校学習指導要領（平成30年告示）解説 総合的な探究の時間編』第10章／中央教育審議会 教育課程部会「次期学習指導要領等に向けた審議まとめ（案）」（令和8年10月5日）／西岡加名恵（2007）「診断的評価・形成的評価・総括的評価」田中耕治編『よくわかる授業論』ミネルヴァ書房／松下佳代（2016）「アクティブラーニングをどう評価するか」松下佳代・石井英真編『アクティブラーニングの評価』東信堂／松下佳代（2017）「学習成果とその可視化」『高等教育研究』20／大分県立由布高等学校 全体計画・年間指導計画（令和3年度）／岡山県立和気閑谷高等学校 成果報告書</div></footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="robot" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="26" y1="3" x2="26" y2="9"/><circle cx="26" cy="3" r="2"/><rect x="13" y="9" width="26" height="18" rx="5"/><circle cx="21" cy="18" r="3"/><circle cx="31" cy="18" r="3"/><rect x="16" y="30" width="20" height="17" rx="3"/><line x1="16" y1="36" x2="9" y2="42"/><line x1="36" y1="36" x2="43" y2="42"/><line x1="21" y1="47" x2="21" y2="55"/><line x1="31" y1="47" x2="31" y2="55"/><line x1="16" y1="55" x2="36" y2="55"/><line x1="22" y1="37" x2="30" y2="37"/></g>
+<g id="board"><circle cx="50" cy="50" r="46" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="50" cy="50" r="32" fill="none" stroke="var(--ink)" stroke-width="1"/><circle cx="50" cy="50" r="18" fill="none" stroke="var(--ink)" stroke-width="1"/><circle cx="50" cy="50" r="6" fill="var(--tab)"/></g></defs></svg>
+
+<script>
+{
+/* ===== 設定（README の手順で書き換える） ===== */
+const ENDPOINT=""; /* GAS のウェブアプリURL（https://script.google.com/macros/s/…/exec） */
+const DEADLINE=null; /* 例："2026-12-16T23:59:00+09:00"。表示用。締切の判定はスプレッドシート側の受付時刻で行う */
+/* ============================================ */
+const FACTS=[
+ ["毎時間の終わり（全学年）","その時間の取り組み","生徒本人","<span class=kw>振り返りシート</span>：次の5項目を5段階で自己評価＋自由記述「今日の感想」<br>①課題に関心をもって取り組めた　②必要な情報を集められた　③自分の考えをまとめられた　④友達と協力できた　⑤次にやりたいことが見つかった","担任が回収し、学年末の所見を書くときに参照。生徒には返していない","振り返りシート"],
+ ["各単元の終わり（全学年）","グループ活動でのメンバーの貢献","同じグループの生徒","<span class=kw>相互評価シート</span>：「話し合いに参加した」「役割を果たした」を5段階","集計して担任が保管","相互評価シート"],
+ ["ポスターセッション（1年生は2月、2年生は3月に、それぞれ1回）","声の大きさ、ポスターの見やすさ、時間を守ったか、聞く態度","教員と聞き手の生徒","<span class=kw>ポスターの評価シート</span>（5段階）","集計した点数を学期末に生徒へ渡す","ポスターの評価シート"],
+ ["ポスターセッション（同じ日）","発表の感想","招いた地域の方","自由記述の<span class=kw>感想カード</span>","生徒に渡す","地域の方の感想カード"],
+ ["2年 インターンシップ（3日間）","関心・意欲・態度","担任","出席状況、事業所の評価票、報告書の提出","所見に反映","インターンシップの評価"],
+ ["3年間","学びの蓄積","担任","<span class=kw>キャリアデザインノート</span>（ワークシートや振り返りを綴じたもの）","年度末に提出の有無を確認","キャリアデザインノート"],
+ ["各学年の年度末","3年間で目指す姿（問いを立てる、情報を集める、まとめて伝える）の到達段階","担任","<span class=kw>長期ルーブリック</span>：3年間で目指す姿を段階で示した表（研究主任が作成し、年度初めに全員に配布）","担任が生徒ごとに段階に○をつけて保管。生徒が自分で使う場面はない","長期ルーブリック"],
+ ["3年 卒業論文","論文の完成度","担任","<span class=kw>卒業論文</span>の完成稿（字数・期限・内容）","単位認定と所見に使う","卒業論文"]];
+const VOICES=[
+ ["1年担任","1","#3b6fb6","毎時間の<span class=kw>振り返りシート</span>は全員分集まるけど、正直読み切れない。5段階はほとんど「4」か「5」で、「今日の感想」も「楽しかった」「頑張った」ばかり。所見に使える言葉が少ない。"],
+ ["研究主任","研","#7a5aa6","各学年の年度末に使う「<span class=kw>長期ルーブリック</span>」は、3年間で目指す姿を段階で示した表で、先進校を参考に私が作って全員に配った。でも実際は、年度末に担任が○をつけるだけで、生徒は配られたことも覚えていない。先進校でも、生徒自身に使わせている先生は8%から3%に減ったそうだ。"],
+ ["3年担任","3","#2f7f6f","3年生の1年間をかけて<span class=kw>卒業論文</span>を書かせているけど、一人一人テーマが違う。完成稿を読むだけでは、この1年でどう伸びたのかは分からない。"],
+ ["2年生徒","生","#c4472f","ポスターセッションの点数はもらうけど、何をどう直せばいいのか分からない。いつも声の大きさのことしか書かれない。"],
+ ["地域の方","地","#9a6a12","毎回呼んでもらうのはうれしいけど、<span class=kw>感想カード</span>には「よく調べていた」としか書けない。何を見てあげればいいのか教えてほしい。"],
+ ["教務主任","教","#546274","国の審議まとめ（案）では、総合で細かな評価場面の設定や過度な評価材料の収集は求めない方向だ。評価を増やすより絞りたい。"]];
+const KW=["直接評価","間接評価","形成的評価","総括的評価","多面的な評価","評価者の組み合わせ","課題の質","プロセスの質","成果の質","個人内評価","妥当性","信頼性","モデレーション","カリキュラム評価"];
+const dart=(pts)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#board"/>${pts.map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="3.6" fill="var(--acc)"/><line x1="0" y1="0" x2="7" y2="-7" stroke="var(--ink)" stroke-width="1.6"/></g>`).join("")}</svg>`;
+const DARTS=`<div class="darts">
+<figure>${dart([[48,49],[52,52],[50,46],[46,53],[54,48]])}<figcaption><b>妥当性○ 信頼性○</b>狙った的の真ん中に、毎回集まる</figcaption></figure>
+<figure>${dart([[74,26],[78,30],[71,29],[76,23],[80,27]])}<figcaption><b>妥当性× 信頼性○</b>毎回同じ所に集まるが、狙った所とずれている</figcaption></figure>
+<figure>${dart([[30,40],[66,30],[58,72],[36,66],[70,56]])}<figcaption><b>妥当性△ 信頼性×</b>平均すると真ん中あたりだが、毎回ばらつく</figcaption></figure>
+<figure>${dart([[20,30],[80,70],[30,80],[84,22],[60,88]])}<figcaption><b>妥当性× 信頼性×</b>狙いからもずれ、ばらつきも大きい</figcaption></figure></div>`;
+const MATSU=`<div class="grid4" role="table" aria-label="学習成果の評価の4つのタイプ">
+<div class="h"></div><div class="h">量的評価</div><div class="h">質的評価</div>
+<div class="h">直接評価</div><div class="c"><b>客観テスト</b>本当にできるかを直接示せる。ただし問題が細かく分かれ、文脈から切り離されがち</div><div class="c"><b>パフォーマンス評価</b>知識やスキルを統合して現実的な問題に取り組む力を見るのに向く。ただし評価の負担が大きい</div>
+<div class="h">間接評価</div><div class="c"><b>質問紙調査</b>大規模でも簡単に実施でき、変化を追いやすい。ただし本当にできるかは直接示さない</div><div class="c"><b>ふり返りの記述など</b>学習者が、どう学んだか・何ができると思っているかを言葉で表す</div></div>`;
+const NEXT="次期学習指導要領改訂に向けた最新の議論";
+const CARDS=[
+ {t:"① 直接評価と間接評価",why:"<b>まず、何を材料に見ているかです。</b>一覧表の「何をもとに」の列を見ると、生徒が自分で答える振り返りシートもあれば、ポスターや論文そのものを見る場面もあります。評価の材料の種類を分けて考えるのが、直接評価と間接評価です。",pts:["<span class=kw>直接評価</span>：「何を知り何ができるか」を学習者自身に示させることで、学習のプロセスや成果を直接的に評価する","<span class=kw>間接評価</span>：「どのように学習したか」や「何を知り何ができると思っているか」を学習者自身に答えさせることで、学習のプロセスや成果を間接的に評価する"],ex:["直接評価の例：生徒が実際に作ったポスターや論文、発表そのものを、教師が見て評価する（パフォーマンス評価）。筆記テストもここに入る","間接評価の例：アンケートや振り返りシートで「必要な情報を集められたと思うか」を生徒に尋ねる。答えは本人の自己報告で、実際に集められたかどうかは別に確かめる必要がある"],extraLead:"もう1つの軸として、データが数で表される<span class=kw>量的評価</span>と、言葉などで表される<span class=kw>質的評価</span>があります。2つの軸を組み合わせると、4つのタイプになります。",extra:MATSU,bub:"どのタイプにも得意・不得意があるよ。だから1つの方法だけに頼らず、組み合わせたいね。",src:"松下佳代（2016）「アクティブラーニングをどう評価するか」松下佳代・石井英真編『アクティブラーニングの評価』東信堂，p.18 を参考に作成／松下佳代（2017）「学習成果とその可視化」『高等教育研究』20，pp.93–112",q:"サンプル野高校の「毎時間の振り返りシート（5項目の5段階）」は、直接評価と間接評価のどちらかな？",o:["直接評価","間接評価"],a:1,h:"振り返りシートの5段階は、誰が、何について答えたものかを考えてみよう。",e:"「情報を集められた」と思っているかを生徒自身に答えさせているので、間接評価です。間接評価だからダメなのではなく、何と組み合わせるかが大事です。"},
+ {t:"② 形成的評価と総括的評価",why:"<b>次に、評価の結果をどう使っているかです。</b>一覧表のいちばん右の列を見てください。「回収して保管」「学期末に渡す」「所見に反映」が並んでいます。同じ評価でも、使い方によって働きが変わります。",pts:["<span class=kw>形成的評価</span>：指導の途中において教育が成功しているかを点検し、その結果にもとづいて必要ならば指導を改善するもの。評価の結果を<b>次の学習につなげる</b>ための評価なので、「学習<b>のための</b>評価（assessment <b>for</b> learning）」と呼ばれることもある","<span class=kw>総括的評価</span>：実践の終わりに、身に付いた力をまとめて捉えるもの。学習の<b>おわり</b>に、それまでの学習<b>について</b>評価するので、「学習<b>の</b>評価（assessment <b>of</b> learning）」と呼ばれることもある。所見や単位認定に使う評価もこちら","同じ評価シートでも、<span class=kw>いつ・誰に・どう返すか</span>で、どちらとして働くかが変わる",NEXT+"：総合では、教師による形成的評価（見取りを踏まえた適時のフィードバック）と、子供自身による評価（自己評価・相互評価）を一層重視する"],bub:"評価は「つける」だけでなく「返す」もの。次の活動の前に返っているかがポイントだよ。",src:"西岡加名恵（2007）pp.110–111／審議まとめ（案）p.61・p.332",q:"ポスターセッションは各学年で1回。その点数を学期末にまとめて渡すやり方は、主にどちらとして働いているかな？",o:["形成的評価","総括的評価"],a:1,h:"点数を受け取ったあと、それを生かせる次の学習の場面はあるかな？届いた点数から、何を直せばよいか分かるかな？",e:"年1回の発表の点数を学期末に渡すだけでは、次の学習に生かす場面も中身もないので、主に総括的評価として働いています。返すタイミングと中身を変えれば、形成的評価として働かせることもできます。"},
+ {t:"③ 多面的な評価",why:"<b>①と②で見たように、どの評価方法にも得意なことと苦手なことがあります。</b>振り返りシートだけでは「本当にできるか」は分からず、卒業論文の完成稿だけでは「どう学んだか」が見えません。そこで学習指導要領解説は、評価の方法として、信頼される評価、多面的な評価、学習の過程を評価すること、の3つを重要だとしています。ここでは2つ目の「多面的な評価」を見ます（1つ目は⑤、3つ目は②と④で扱います）。",pts:["生徒の成長を多面的に捉えるために、<span class=kw>多様な評価方法</span>と<span class=kw>評価者</span>（教師、生徒本人、仲間、保護者や地域の人など）を適切に組み合わせる","<span class=kw>成果物の出来映えをそのまま評価にしない</span>。成果物から、探究の過程を通してどう学んだかを見取る","グループとしての成果ではなく、<span class=kw>一人一人</span>の学びや成長の様子を捉える"],more:"解説では、組み合わせる評価方法の例として次のものが挙げられています。サンプル野高校ですでに使っているもの、まだ使っていないものはどれでしょう。",list:["プレゼンテーションやポスター発表などの表現による評価","討論や質疑の様子などの記録による評価","学習や活動の状況の観察記録による評価","論文・レポート・ノートなどの制作物や、それを集めたポートフォリオによる評価","課題設定や課題解決の力をみる記述テストによる評価","評価カードや学習記録による自己評価・相互評価","保護者や地域の人々などによる第三者評価"],bub:"評価する人を増やすなら、「何を見てほしいか」も一緒に渡したいね。",src:"高等学校学習指導要領解説 総合的な探究の時間編 第10章 pp.134–135",q:"3年担任が「卒業論文の完成稿だけ」を読んで、3年間の成長を所見に書くとする。いちばんの問題はどれかな？",o:["方法も評価者も1つで、完成稿の出来映えをそのまま評価にしている","卒業論文は直接評価なので、問題はない","字数が足りない論文は評価できない"],a:0,h:"完成稿から見えないものは何かな？解説が「そのまま評価にしない」と言っているものを思い出そう。",e:"完成稿だけでは、どんな過程を経てどう学んだかが見えません。途中の記録や本人の振り返り、他の評価者の見方と組み合わせる必要があります。"},
+ {t:"④ 探究の質と個人内評価",why:"<b>組み合わせるとして、では何を見ればよいのでしょう。</b>サンプル野高校のポスターセッションでは、声の大きさや見やすさを見ていました。でも学校の目標には「問いを見いだし」とありましたね。"+NEXT+"では、探究の質を3つの視点で整理しています。",pts:["探究の質は、次の3つの視点で捉える"],sub:["<span class=kw>課題の質</span>：問いが自分や社会にとって意味があるか。調べればすぐ分かる問いになっていないか","<span class=kw>プロセスの質</span>：情報をどう集め、どう整理・分析したか。振り返りながら進め方を調整しているか","<span class=kw>成果の質</span>：根拠をもとに考えをまとめ、相手に伝わるように表現しているか"],pts2:["<span class=kw>個人内評価</span>：一人一人のよい点や進歩の状況を捉え、生徒自身も気付けるようにする。そのために、一人一人が学習を振り返る機会を設ける",NEXT+"：細かな評価場面を設定するのではなく、探究のプロセスを通じて<span class=kw>一貫した視点で継続的に見取る</span>"],bub:"「問いの立て方」を見ている場面は、一覧表のどこかにあるかな？",src:"審議まとめ（案）p.332（3つの質の説明は授業用にまとめたもの）／解説 第10章 p.135",q:"ポスターセッションの評価シートにある「声の大きさ」「ポスターの見やすさ」は、主にどの質を見ているかな？",o:["課題の質","プロセスの質","成果の質"],a:2,h:"「声の大きさ」や「見やすさ」は、探究のどの段階で表れるものかな？",e:"成果の質、それも「伝え方」の部分です。問いの価値（課題の質）や、情報の集め方・分析（プロセスの質）は、この評価シートでは見えていません。"},
+ {t:"⑤ 妥当性と信頼性、そしてカリキュラム評価",why:"<b>方法や評価者を増やすと、新しい心配が出てきます。</b>地域の方の「何を見ればいいのか教えてほしい」という声のように、評価する人によって見ているところがばらばらでは困ります。そもそも、その評価は見たい力を本当に見ているのでしょうか。ここで役立つのが、妥当性と信頼性です。ダーツで考えてみましょう。",pts:["<span class=kw>妥当性</span>：評価したいものを正しく捉えられているか。ダーツでいえば、<span class=kw>狙うべき的の真ん中</span>に向かって投げているか","<span class=kw>信頼性</span>：同じ条件で評価したとき、一貫した結果が得られる程度。誰が評価しても・何度評価しても同じような結果になるか。ダーツでいえば、<span class=kw>毎回同じところに集まるか</span>"],extra:DARTS,pts2:["サンプル野高校でいえば、「声の大きさ」はどの先生がつけても同じ点になりやすい（信頼性は高い）。でも目標の「問いを見いだす力」を見ているとは言いにくい（妥当性は低い）","信頼性を高めるには、教師間で評価の観点や評価規準を確認し、同じ資料を読み合わせて<span class=kw>解釈をそろえる</span>（<span class=kw>モデレーション</span>）","評価の結果は、生徒への指導だけでなく、<span class=kw>教育課程そのものの改善</span>にも使う（カリキュラム評価）。例えば岡山県立和気閑谷高等学校では、個人探究で「調べればすぐ分かる問い」が多いと気づき、翌年度に問いを立てる活動とミニ発表会を加えた"],bub:"「この改善はうまくいった？」を確かめる材料を、最初から決めておくと◎",src:"評価の妥当性と信頼性（教育評価重要用語辞典）／解説 第10章 pp.134–135／岡山県立和気閑谷高等学校 成果報告書 pp.51–52",q:"担任ごとに、卒業論文の判定がばらついている。まず何をするとよいかな？",o:["いちばん厳しい担任の判定に合わせる","担任同士で同じ数本の卒業論文を読み合い、評価規準の解釈をそろえる","点数化して平均点を出す"],a:1,h:"ばらつきは、ダーツでいうとどちらの問題かな？それを小さくする方法を思い出そう。",e:"モデレーションです。同じ資料を読み合わせ、どこを見てどう判断したかをすり合わせることで、評価の信頼性が高まります。"}];
+const SORT=[["直接評価","間接評価"],["形成的評価","総括的評価","両方","どちらとも言えない"],["課題の質","プロセスの質","成果の質","どれでもない"]];
+const SORTH=["直接／間接","形成的／総括的","どの質"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const stamp=d=>{d=new Date(d);return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const iso=()=>{const d=new Date(),o=-d.getTimezoneOffset();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${o>=0?"+":"-"}${pad(Math.floor(Math.abs(o)/60))}:${pad(Math.abs(o)%60)}`};
+const KEY="sotan-hyoka-v3";
+const blank=()=>({log:{},quizFirst:{},submissions:[],voices:[],kw:{}});
+let st=blank(),preview=false;
+try{st=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}")||{})}catch(e){}
+let saveOk=true;
+const save=()=>{if(preview)return;st.savedAt=iso();try{localStorage.setItem(KEY,JSON.stringify(st));saveOk=true}catch(e){saveOk=false}showSave()};
+const showSave=()=>{const t=preview?"保存されません":saveOk?(st.savedAt?"保存済み "+stamp(st.savedAt):"まだ保存されていません"):"この端末に保存できません。「別の端末で続ける」のコードを控えてください";$("saveState").textContent=t;document.querySelectorAll(".savehere span").forEach(s=>s.textContent=t)};
+$("dl").textContent=DEADLINE?stamp(DEADLINE):"（授業の案内を確認してください）";if(!ENDPOINT)$("sendNote").textContent="提出先がまだ設定されていません。いまは、この端末に記録されるだけです。";
+
+document.querySelectorAll(".factBody").forEach(tb=>tb.innerHTML=FACTS.map(r=>"<tr>"+r.slice(0,5).map(c=>"<td>"+c+"</td>").join("")+"</tr>").join(""));
+const vcard=v=>`<div class="who"><span class="av" style="background:${v[2]}">${v[1]}</span>${v[0]}</div><q>${v[3]}</q>`;
+$("voiceList").innerHTML=VOICES.map(v=>`<div class="voice">${vcard(v)}</div>`).join("");
+$("vsel").innerHTML=VOICES.map((v,i)=>`<label><input type="checkbox" name="vsel" value="${i}">${vcard(v)}</label>`).join("");
+const chips=(name)=>KW.map(k=>`<label><input type="checkbox" name="${name}" value="${k}">${k}</label>`).join("");
+$("kwAll").innerHTML=chips("kwAll");
+$("cards").innerHTML=CARDS.map((c,i)=>`<div class="box" id="card${i}"><span class="tab">${c.t}</span><div class="why">${c.why}</div><h3 style="margin-top:16px">考え方</h3><ul class="dia">${c.pts.map(p=>"<li>"+p+"</li>").join("")}</ul>${c.sub?`<ul class="sq" style="margin-left:1.3em">${c.sub.map(p=>"<li>"+p+"</li>").join("")}</ul>`:""}${c.ex?`<h3>例えば</h3><ul class="sq">${c.ex.map(p=>"<li>"+p+"</li>").join("")}</ul>`:""}${c.extraLead?`<p style="margin-top:14px">${c.extraLead}</p>`:""}${c.extra||""}${c.pts2?`<ul class="dia">${c.pts2.map(p=>"<li>"+p+"</li>").join("")}</ul>`:""}${c.more?`<p style="margin-top:12px">${c.more}</p><ul class="sq">${c.list.map(p=>"<li>"+p+"</li>").join("")}</ul>`:""}<p class="src">${c.src}</p><div class="bot"><div class="bub">${c.bub}</div><svg viewBox="0 0 52 60" aria-hidden="true"><use href="#robot"/></svg></div><div class="quiz"><p class="qt">確認問題${i+1}：${c.q}</p>${c.o.map((o,j)=>`<label class="opt"><input type="radio" name="quiz${i}" value="${j}">${o}</label>`).join("")}${c.reason?`<label class="f" for="quizR${i}" style="margin-top:8px">そう考えた理由 <span class="hint">任意</span></label><textarea id="quizR${i}" style="min-height:60px"></textarea>`:""}<div class="fb" id="fb${i}"></div></div></div>`).join("");
+$("sortBody").innerHTML=FACTS.map((r,i)=>`<tr><td><b>${r[5]}</b><br><span class="note">${r[0]}／${r[2]}が評価</span></td>`+SORT.map((opts,k)=>`<td><select id="sort${i}_${k}" aria-label="${r[5]}の${SORTH[k]}"><option value="">選ぶ</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select></td>`).join("")+"</tr>").join("");
+$("kwCard").innerHTML=CARDS.map(c=>`<label><input type="checkbox" name="kwCard" value="${c.t}">${c.t}</label>`).join("");
+$("first1").innerHTML='<option value="">選ぶ</option>'+FACTS.map((r,i)=>`<option value="${i}">${r[5]}（${r[0]}）</option>`).join("");
+document.querySelectorAll(".savehere").forEach(d=>d.innerHTML='<span></span><button class="btn ghost" type="button" data-save>ここまでを保存</button>');
+
+function renderResp(){const sel=st.voices;if(!sel.length){$("respList").innerHTML='<p class="note">問題2-1で声を選ぶと、ここに記入欄が出てきます。</p>';return}
+ const keep={};document.querySelectorAll("#respList textarea").forEach(t=>keep[t.id]=t.value);
+ $("respList").innerHTML=sel.map(i=>{const v=VOICES[i];return `<div class="resp"><div class="who"><span class="av" style="background:${v[2]}">${v[1]}</span>${v[0]}の声にどう応えるか</div><q>${v[3]}</q><textarea id="resp${i}" aria-label="${v[0]}の声への対応"></textarea><div class="cnt" data-for="resp${i}"></div><div class="note">使ったキーワード</div><div class="chips">${chips("kw"+i)}</div></div>`}).join("");
+ sel.forEach(i=>{$("resp"+i).value=st["resp"+i]??"";document.querySelectorAll(`input[name=kw${i}]`).forEach(c=>c.checked=(st.kw["kw"+i]||[]).includes(c.value))})}
+function fill(){document.querySelectorAll("main textarea, main select, #gate input, #gate select").forEach(el=>{if(el.id&&el.id!=="resumeCode")el.value=st[el.id]??""});document.querySelectorAll("input[type=radio]").forEach(r=>{r.checked=st[r.name]===r.value});document.querySelectorAll("input[name=vsel]").forEach(c=>c.checked=st.voices.includes(+c.value));document.querySelectorAll("input[name=kwAll]").forEach(c=>c.checked=(st.kw.kwAll||[]).includes(c.value));document.querySelectorAll("input[name=kwCard]").forEach(c=>c.checked=(st.kw.kwCard||[]).includes(c.value));renderResp()}
+fill();
+const secOf=el=>el.closest("section")?.id||"gate";
+function touch(el){const s=secOf(el);const t=iso();st.log[s]=st.log[s]||{first:t};st.log[s].last=t}
+function quizFb(i){const v=st["quiz"+i];const fb=$("fb"+i);if(v==null||v===""){fb.className="fb";return}const ok=+v===CARDS[i].a;fb.className="fb show "+(ok?"ok":"ng");fb.innerHTML=ok?"<b>正解</b>"+CARDS[i].e:"<b>もう一度考えてみよう</b>ヒント："+CARDS[i].h}
+function counts(){document.querySelectorAll(".cnt").forEach(c=>{const t=$(c.dataset.for);if(t)c.textContent=[...t.value].length+"字"})}
+function tally(){$("tally").innerHTML=SORT.map((opts,k)=>{const n=opts.map(o=>FACTS.filter((r,i)=>st[`sort${i}_${k}`]===o).length);return `<div class="tg"><h4>${SORTH[k]}</h4>${opts.map((o,j)=>`<div class="bar"><span>${o}</span><span><i class="${n[j]?"":"z"}" style="width:${n[j]/FACTS.length*100}%"></i></span><span>${n[j]}</span></div>`).join("")}</div>`}).join("")+`<p class="note" style="grid-column:1/-1">未選択：${FACTS.reduce((a,r,i)=>a+SORT.filter((o,k)=>!st[`sort${i}_${k}`]).length,0)} 件。0件の項目（赤い線）に、課題のヒントがあるかもしれません。</p>`}
+function firstEcho(){const r=st.first1;$("firstEcho").textContent=(r!=null&&r!==""?"気になった場面："+FACTS[+r][5]+"\n":"")+(st.first2?"最初の見立て："+st.first2:"（最初の見立てはまだ書かれていません）")}
+const filled=k=>st[k]!=null&&String(st[k]).trim()!=="";
+function items(){const sorted=FACTS.every((r,i)=>SORT.every((o,k)=>st[`sort${i}_${k}`]));const qz=CARDS.filter((c,i)=>filled("quiz"+i)).length;const L=[["最初の見立て",filled("first1")&&filled("first2"),"first"],["確認問題 "+qz+"/"+CARDS.length,qz===CARDS.length,"learn"],["1-1 仕分け",sorted,"s1"],["1-2 課題",(st.kw.kwCard||[]).length>0&&filled("q12why"),"s1"],["2-1 声を選ぶ",st.voices.length>0,"s2"],["2-2 声への対応",st.voices.length>0&&st.voices.every(i=>filled("resp"+i)),"s2"],["2-3 全体の改善案",filled("q23")&&(st.kw.kwAll||[]).length>=3,"s2"],["まとめ",filled("q4"),"wrapup"]];return L}
+function payload(){const g=k=>st[k]??"";const num=k=>g(k)===""?null:+g(k);return {version:"2026-12-site-1",student:{id:g("sid"),faculty:g("fac"),name:g("sname")},first:{item:num("first1")===null?null:FACTS[num("first1")][5],text:g("first2")},quiz:CARDS.map((c,i)=>({card:i+1,first:st.quizFirst[i]??null,final:num("quiz"+i),correct:num("quiz"+i)===c.a,reason:c.reason?g("quizR"+i):undefined})),step1:{sort:FACTS.map((r,i)=>({item:r[5],direct:g(`sort${i}_0`),function:g(`sort${i}_1`),quality:g(`sort${i}_2`)})),cards:st.kw.kwCard||[],explanation:g("q12why")},step2:{voices:st.voices.map(i=>({voice:VOICES[i][0],response:g("resp"+i),keywords:st.kw["kw"+i]||[]})),overall:g("q23"),keywords:st.kw.kwAll||[]},summary:g("q4"),timeline:{startedAt:st.startedAt??null,sections:st.log,lastSavedAt:st.savedAt??null,submissions:st.submissions}}}
+function overall(){const L=items();const done=L.filter(x=>x[1]).length;const pct=Math.round(done/L.length*100);$("progBar").style.width=pct+"%";$("progTxt").textContent=`進み具合 ${pct}%（${done}/${L.length}）`;$("allCheck").innerHTML=L.map(([l,ok])=>`<span class="${ok?"ok":""}">${ok?"✓ ":""}${esc(l)}</span>`).join("");$("quizCheck").innerHTML=CARDS.map((c,i)=>{const ok=filled("quiz"+i)&&+st["quiz"+i]===c.a;return `<span class="${ok?"ok":""}">${ok?"✓ ":""}確認問題${i+1}</span>`}).join("");$("out").textContent=JSON.stringify(payload(),null,2);const secDone={};L.forEach(([l,ok,s])=>{secDone[s]=(secDone[s]??true)&&ok});document.querySelectorAll("#nav a").forEach(a=>{const s=a.getAttribute("href").slice(1);a.classList.toggle("done",s==="submit"?st.submissions.length>0:!!secDone[s])});showReceipt()}
+function showReceipt(){const n=st.submissions.length;const r=$("receipt");if(!n){r.className="receipt";$("submitBtn").textContent="提出する";return}const last=st.submissions[n-1];r.className="receipt show";r.innerHTML=`<b>提出を受け付けました（${n}回目）</b><br>受付時刻：${stamp(last.at)}　受付番号：${esc(last.id)}<br><span class="note">${last.local?"（試作のため、この端末にだけ記録しています）":"受付時刻は授業の記録用スプレッドシートが受け取った時刻で、締切の判定に使います。"}${last.late?"<br><b>締切後の受付です。</b>":""}提出後に直した場合は、もう一度「提出し直す」を押してください。受付番号は控えておいてください。</span>`;$("submitBtn").textContent="提出し直す"}
+function all(){counts();tally();firstEcho();overall();CARDS.forEach((c,i)=>quizFb(i))}
+let tmr=null;
+const queue=()=>{if(preview)return;clearTimeout(tmr);$("saveState").textContent="保存中…";tmr=setTimeout(save,600)};
+function onEdit(el){const n=el.name||"";if(n.startsWith("quiz")){st[n]=el.value;const i=+n.slice(4);if(st.quizFirst[i]==null)st.quizFirst[i]=+el.value}
+ else if(n==="vsel"){const v=+el.value;let s=st.voices.filter(x=>x!==v);if(el.checked){if(s.length>=3){el.checked=false;$("vselMsg").textContent="選べるのは3人までです。ほかの声を外してから選んでください。";return}s.push(v)}$("vselMsg").textContent="";st.voices=s.sort((a,b)=>a-b);renderResp()}
+ else if(n.startsWith("kw")){st.kw[n]=[...document.querySelectorAll(`input[name=${n}]:checked`)].map(c=>c.value)}
+ else if(el.id&&el.id!=="resumeCode"){st[el.id]=el.value}else return;touch(el);queue();all()}
+document.addEventListener("input",e=>{if(e.target.type!=="checkbox"&&e.target.type!=="radio")onEdit(e.target)});
+document.addEventListener("change",e=>{if(e.target.type==="radio"||e.target.type==="checkbox")onEdit(e.target)});
+document.addEventListener("click",e=>{if(e.target.matches("[data-save]")){clearTimeout(tmr);save();if(!preview){const b=e.target;b.textContent="保存しました";setTimeout(()=>b.textContent="ここまでを保存",1500)}}});
+function enter(){$("gate").hidden=true;$("app").hidden=false;$("previewBar").hidden=!preview;$("submitBtn").disabled=preview;$("codeBtn").disabled=preview;$("who").textContent=preview?"問題を見るだけのモード":`${st.sid}　${st.fac}　${st.sname}`;document.querySelectorAll("[data-save]").forEach(b=>b.hidden=preview);showSave();all()}
+$("previewBtn").addEventListener("click",()=>{preview=true;st=blank();fill();enter();window.scrollTo(0,0)});
+$("toGate").addEventListener("click",()=>{preview=false;try{st=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}")||{})}catch(e){st=blank()}fill();$("app").hidden=true;$("gate").hidden=false;window.scrollTo(0,0)});
+$("startBtn").addEventListener("click",()=>{const id=($("sid").value||"").trim(),fac=$("fac").value,nm=($("sname").value||"").trim();if(!id||!fac||!nm){$("gateErr").textContent="学籍番号、学部、氏名をすべて入力してください。";return}if(!/^[0-9]{2}[A-Za-z][0-9]{7}[A-Za-z]$/.test(id)&&!st.idWarned){st.idWarned=true;$("gateErr").textContent="学籍番号の形が違うようです（例：25A1234567B）。このままでよければ、もう一度押してください。";return}preview=false;st.sid=id.toUpperCase();st.fac=fac;st.sname=nm;st.startedAt=st.startedAt||iso();save();enter();window.scrollTo(0,0)});
+$("resumeBtn").addEventListener("click",()=>{try{const raw=decodeURIComponent(escape(atob(($("resumeCode").value||"").trim())));const o=JSON.parse(raw);if(!o||typeof o!=="object"||!o.sid)throw 0;preview=false;st=Object.assign(blank(),o);save();fill();enter()}catch(e){$("gateErr").textContent="続きのコードを読み取れませんでした。最初から最後までコピーできているか確かめてください。"}});
+$("codeBtn").addEventListener("click",()=>{clearTimeout(tmr);save();$("codeOut").textContent=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$("codeBox").hidden=false});
+$("codeCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("codeOut").textContent);$("codeMsg").textContent="コピーしました"}catch(e){$("codeMsg").textContent="コピーできませんでした。コードを長押しして選択してください"}});
+$("submitBtn").addEventListener("click",async()=>{if(preview)return;clearTimeout(tmr);const b=$("submitBtn");const r=$("receipt");
+ if(!ENDPOINT){const t=iso();st.submissions.push({at:t,id:"T"+t.replace(/\D/g,"").slice(2,14)+"-"+(st.sid||"").slice(-4),late:DEADLINE?new Date(t)>new Date(DEADLINE):null,local:true});save();all();return}
+ b.disabled=true;b.textContent="送信中…";r.className="receipt show";r.innerHTML="送信しています。画面を閉じずにお待ちください。";
+ try{const body=JSON.stringify({...payload(),sentAt:iso(),attempt:st.submissions.length+1});
+  const res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body,redirect:"follow"});
+  const j=await res.json();if(!j.ok)throw new Error(j.error||"受け付けられませんでした");
+  st.submissions.push({at:j.receivedAt,id:j.id,late:j.late});save();all()}
+ catch(e){r.className="receipt show err";r.innerHTML=`<b>送信できませんでした</b><br>通信状態を確かめて、もう一度「提出する」を押してください。入力内容はこの端末に保存されています。<br><span class="note">${esc(String(e.message||e))}</span>`}
+ finally{b.disabled=false;if(!r.classList.contains("err"))showReceipt();else b.textContent=st.submissions.length?"提出し直す":"提出する"}});
+if(st.sid&&st.fac&&st.sname)enter();
+}
+</script>
+</body>
+</html>
