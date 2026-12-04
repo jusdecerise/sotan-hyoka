@@ -8,6 +8,7 @@
 const DEADLINE = '2026-12-16T23:59:59+09:00'; // 締切（日本時間）。ここを書き換える
 const SHEET_ALL = '提出ログ';       // すべての提出を1行ずつ追記
 const SHEET_LATEST = '最新（締切内）'; // 学生ごとに、締切内の最後の提出だけを残す
+const SHEET_ID = '1aIwL-C9WXIORivflCG5-Wmp472VphZqtDut-BAFfLvQ'; // 記録先のスプレッドシート
 const SID_RE = /^[0-9]{2}[A-Za-z][0-9]{7}[A-Za-z]$/;
 // ================
 
@@ -33,7 +34,7 @@ function doPost(e) {
     const id = 'R' + Utilities.formatDate(receivedAt, 'Asia/Tokyo', 'yyMMddHHmmss') + '-' + s.id.slice(-4);
     const row = toRow(d, receivedAt, id, late);
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SHEET_ID);
     sheet(ss, SHEET_ALL).appendRow(row);
     if (!late) upsert(sheet(ss, SHEET_LATEST), s.id, row);
 
