@@ -312,7 +312,7 @@ footer{padding:28px 0 60px;font-size:13px;color:var(--sub)}
 
 <section id="submit">
 <h2>提出</h2>
-<p>未記入の欄を確かめてから提出してください。締切までは何度でも提出し直せます。<span class="kw">締切前に受け付けた最後の提出</span>が採点の対象です。</p>
+<p>未記入の欄を確かめてから提出してください。締切までは何度でも提出し直せます。<span class="kw">締切前に受け付けた最後の提出</span>が採点の対象です。締切を過ぎても提出はできますが、締切後の提出として記録されます。</p>
 <div class="check" id="allCheck"></div>
 <div class="btns"><button class="btn" id="submitBtn" type="button">提出する</button><button class="btn ghost" id="codeBtn" type="button">別の端末で続ける</button></div>
 <div class="receipt" id="receipt" aria-live="polite"></div>
@@ -381,7 +381,7 @@ try{st=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}")||{})}ca
 let saveOk=true;
 const save=()=>{if(preview)return;st.savedAt=iso();try{localStorage.setItem(KEY,JSON.stringify(st));saveOk=true}catch(e){saveOk=false}showSave()};
 const showSave=()=>{const t=preview?"保存されません":saveOk?(st.savedAt?"保存済み "+stamp(st.savedAt):"まだ保存されていません"):"この端末に保存できません。「別の端末で続ける」のコードを控えてください";$("saveState").textContent=t;document.querySelectorAll(".savehere span").forEach(s=>s.textContent=t)};
-$("dl").textContent=DEADLINE?stamp(DEADLINE):"（授業の案内を確認してください）";if(!ENDPOINT)$("sendNote").textContent="提出先がまだ設定されていません。いまは、この端末に記録されるだけです。";
+$("dl").textContent=DEADLINE?stamp(DEADLINE):"（授業の案内を確認してください）";if(DEADLINE&&new Date()>new Date(DEADLINE))$("sendNote").textContent="締切を過ぎていますが、提出はできます。締切後の提出として記録されます。";if(!ENDPOINT)$("sendNote").textContent="提出先がまだ設定されていません。いまは、この端末に記録されるだけです。";
 
 document.querySelectorAll(".factBody").forEach(tb=>tb.innerHTML=FACTS.map(r=>"<tr>"+r.slice(0,5).map(c=>"<td>"+c+"</td>").join("")+"</tr>").join(""));
 const vcard=v=>`<div class="who"><span class="av" style="background:${v[2]}">${v[1]}</span>${v[0]}</div><q>${v[3]}</q>`;
