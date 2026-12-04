@@ -19,7 +19,7 @@ const HEADERS = [
   '確認問題（最終の正誤）', '確認問題（最初の答え）',
   '1-1 仕分け', '1-2 使うカード', '1-2 説明',
   '2-1 選んだ声', '2-2 声ごとの応答', '2-3 全体の改善案', '2-3 キーワード',
-  'まとめ', '各パートの編集時刻', 'JSON'
+  'まとめ', '各パートの編集時刻', 'JSON', '学籍番号の確認'
 ];
 
 function doPost(e) {
@@ -29,15 +29,16 @@ function doPost(e) {
     const receivedAt = new Date(); // 締切判定はこの時刻（サーバー受付時刻）で行う
     const d = JSON.parse(e.postData.contents);
     const s = d.student || {};
-    if (!SID_RE.test(s.id || '')) return out({ ok: false, error: '学籍番号の形式が正しくありません' });
+    const sid = String(s.id || '').trim();
+    const sidCheck = SID_RE.test(sid) ? '' : '形式要確認'; // 形式が違っても受け付け、あとで確認する
 
     const late = receivedAt > new Date(DEADLINE);
-    const id = 'R' + Utilities.formatDate(receivedAt, 'Asia/Tokyo', 'yyMMddHHmmss') + '-' + s.id.slice(-4);
-    const row = toRow(d, receivedAt, id, late);
+    const id = 'R' + Utilities.formatDate(receivedAt, 'Asia/Tokyo', 'yyMMddHHmmss') + '-' + (sid.slice(-4) || 'XXXX');
+    const row = toRow(d, receivedAt, id, late).concat([sidCheck]);
 
     const ss = SpreadsheetApp.openById(SHEET_ID);
     sheet(ss, SHEET_ALL).appendRow(row);
-    upsert(sheet(ss, late ? SHEET_LATE : SHEET_LATEST), s.id, row);
+    upsert(sheet(ss, late ? SHEET_LATE : SHEET_LATEST), sid ? 4 : 6, sid || String(s.name || '').trim(), row);
 
     return out({ ok: true, receivedAt: receivedAt.toISOString(), id: id, late: late });
   } catch (err) {
@@ -75,16 +76,19 @@ function sheet(ss, name) {
     sh = ss.insertSheet(name);
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
+  } else if (sh.getLastColumn() < HEADERS.length) {
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
   return sh;
 }
 
-function upsert(sh, sid, row) {
+// col 列（4=学籍番号、学籍番号が空なら 6=氏名）が key と同じ行を上書きする
+function upsert(sh, col, key, row) {
   const n = sh.getLastRow();
-  if (n > 1) {
-    const ids = sh.getRange(2, 4, n - 1, 1).getValues();
+  if (key && n > 1) {
+    const ids = sh.getRange(2, col, n - 1, 1).getValues();
     for (let i = 0; i < ids.length; i++) {
-      if (ids[i][0] === sid) { sh.getRange(i + 2, 1, 1, row.length).setValues([row]); return; }
+      if (String(ids[i][0]).trim() === key) { sh.getRange(i + 2, 1, 1, row.length).setValues([row]); return; }
     }
   }
   sh.appendRow(row);
