@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>総探の評価｜提出ダッシュボード</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#191919;--sub:#666;--line:#e4e1da;--acc:#257de0;--acc2:#1b64be;--warn:#b45309;--chip:#eef4fc;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+h1{font-size:17px;margin:0;font-weight:700}
+.meta{color:var(--sub);font-size:13px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-left:auto;font-size:13px}
+.ctrl input[type=search]{padding:5px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;width:200px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+nav a{font-size:13px;padding:3px 10px;border-radius:999px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;cursor:pointer}
+nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:18px;margin:4px 0 4px}
+.lead{color:var(--sub);margin:0 0 14px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tile .n{font-size:32px;font-weight:700;line-height:1.2}
+.tile .l{font-size:13px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.panel h3{font-size:15px;margin:0 0 8px}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:5px 10px;align-items:center;font-size:13px}
+.bars .lab{white-space:nowrap}
+.bars.wrap{grid-template-columns:minmax(0,62%) 1fr max-content}.bars.wrap .lab{white-space:normal;line-height:1.4}
+.bars .lab.click{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.bars .lab.sel{font-weight:700;color:var(--acc2)}
+.track{height:14px;position:relative}
+.fill{height:14px;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}
+.bars .v{color:var(--sub);font-variant-numeric:tabular-nums}
+.stack{display:flex;height:18px;gap:2px;border-radius:4px;overflow:hidden;background:#f0efec}
+.stack span{display:block;height:100%;cursor:pointer}
+.stack span:hover{opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--sub);margin:4px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+table.sort{width:100%;border-collapse:collapse;font-size:13px}
+table.sort th,table.sort td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:left}
+table.sort th{font-weight:600;color:var(--sub);font-size:12px}
+table.sort td.it{white-space:nowrap;font-weight:600}
+table.sort td.cell{min-width:180px}
+.mini{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.4}
+.ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.a .who{font-size:12px;color:var(--sub);margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.a .who b{color:var(--ink);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.a .txt{white-space:pre-wrap;word-break:break-word}
+.tag{display:inline-block;font-size:12px;background:var(--chip);color:var(--acc2);border-radius:4px;padding:0 6px;margin:0 4px 4px 0}
+.vtag{background:#f3efe7;color:#6b4f12}
+.a .late{color:var(--warn);font-weight:600}
+.a .empty{color:#aaa}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{border-radius:999px;font-size:12px;padding:2px 10px}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+mark{background:#fff3b0;padding:0}
+.note{font-size:12px;color:var(--sub)}
+.muted{color:var(--sub)}
+table.list{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.list th,table.list td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.list th{background:#faf9f6;font-weight:600;font-size:12px;color:var(--sub);cursor:pointer;white-space:nowrap}
+table.list td.prog{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;background:#ddd}
+.dot.ok{background:var(--acc)}
+dialog{border:none;border-radius:12px;max-width:860px;width:94vw;padding:0;max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dlg{padding:18px 22px 22px;overflow:auto;max-height:90vh}
+.dlg h2{margin-top:0}
+.dlg h3{font-size:14px;margin:16px 0 4px;color:var(--acc2)}
+.dlg .txt{white-space:pre-wrap;background:#faf9f6;border-radius:6px;padding:8px 10px;font-size:14px}
+.close{position:sticky;top:0;float:right}
+#loading{padding:40px;text-align:center;color:var(--sub)}
+.err{color:#b91c1c}
+@media (max-width:640px){.ctrl{margin-left:0}.ctrl input[type=search]{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <h1>総探の評価を見直そう｜提出ダッシュボード</h1>
+  <span class="meta" id="meta">読み込み中…</span>
+  <div class="ctrl">
+   <input type="search" id="q" placeholder="回答を検索（例：形成的）">
+   <label><input type="checkbox" id="hide"> 名前を隠す</label>
+   <label><input type="checkbox" id="showTest"> テスト提出も表示</label>
+   <button id="reload">最新にする</button>
+  </div>
+ </div>
+ <nav id="nav"></nav>
+</header>
+<main>
+ <div id="loading">スプレッドシートから読み込んでいます…</div>
+ <section id="s-over"></section>
+ <section id="s-first"></section>
+ <section id="s-quiz"></section>
+ <section id="s-sort"></section>
+ <section id="s-issue"></section>
+ <section id="s-voice"></section>
+ <section id="s-plan"></section>
+ <section id="s-sum"></section>
+ <section id="s-list"></section>
+</main>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<script>
+// ===== 課題ページ（index.html）と同じ定義 =====
+const ITEMS=["振り返りシート","相互評価シート","ポスターの評価シート","地域の方の感想カード","インターンシップの評価","キャリアデザインノート","長期ルーブリック","卒業論文"];
+const VOICES=[["1年担任","毎時間の振り返りシートは全員分集まるけど、正直読み切れない。5段階はほとんど「4」か「5」で…"],["研究主任","長期ルーブリックは私が作って配ったが、年度末に担任が○をつけるだけで、生徒は覚えていない…"],["3年担任","卒業論文は一人一人テーマが違う。完成稿を読むだけでは、この1年でどう伸びたのか分からない…"],["2年生徒","ポスターセッションの点数はもらうけど、何をどう直せばいいのか分からない。いつも声の大きさのことしか書かれない…"],["地域の方","感想カードには「よく調べていた」としか書けない。何を見てあげればいいのか教えてほしい…"],["教務主任","審議まとめ（案）では細かな評価場面の設定や過度な評価材料の収集は求めない方向。評価を増やすより絞りたい…"]];
+const KW=["直接評価","間接評価","形成的評価","総括的評価","多面的な評価","評価者の組み合わせ","課題の質","プロセスの質","成果の質","個人内評価","妥当性","信頼性","モデレーション","カリキュラム評価"];
+const SORT=[["直接評価","間接評価"],["形成的評価","総括的評価","両方","どちらとも言えない"],["課題の質","プロセスの質","成果の質","どれでもない"]];
+const SORTH=["直接／間接","形成的／総括的","どの質"];
+const SORTK=["direct","function","quality"];
+const QUIZ=[
+ {t:"① 振り返りシートは直接評価か間接評価か",o:["直接評価","間接評価"],a:1},
+ {t:"② 学期末にまとめて渡すポスターの点数の働き",o:["形成的評価","総括的評価"],a:1},
+ {t:"③ 卒業論文の完成稿だけで3年間の成長を書く問題",o:["方法も評価者も1つで、完成稿の出来映えをそのまま評価にしている","卒業論文は直接評価なので、問題はない","字数が足りない論文は評価できない"],a:0},
+ {t:"④ 「声の大きさ」「見やすさ」はどの質か",o:["課題の質","プロセスの質","成果の質"],a:2},
+ {t:"⑤ 担任ごとの判定のばらつきにまずすること",o:["いちばん厳しい担任の判定に合わせる","担任同士で同じ数本を読み合い、評価規準の解釈をそろえる","点数化して平均点を出す"],a:1}];
+const COLORS=["var(--s1)","var(--s2)","var(--s3)","var(--s4)"];
+const TABS=[["over","概観"],["first","最初の見立て"],["quiz","確認問題"],["sort","1-1 仕分け"],["issue","1-2 課題"],["voice","2-1・2-2 声への応答"],["plan","2-3 改善案"],["sum","まとめ"],["list","学生一覧"]];
+
+// ===== 状態 =====
+let RAW=null, ALL=[], STU=[], tab="over", kwFilter={}, firstFilter=null, voiceFilter=null, sortSel=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s??"").normalize("NFKC").trim().toUpperCase();
+const fmt=iso=>{if(!iso)return"";const d=new Date(iso);if(isNaN(d))return String(iso);const p=n=>String(n).padStart(2,"0");return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const filled=s=>String(s??"").trim()!=="";
+
+function isTest(r){return r.d.version==="test"||/テスト|動作確認|削除してOK/.test(r.name+" "+r.fac)}
+
+function build(){
+ const rows=(RAW.rows||[]).map(x=>{let d={};try{d=JSON.parse(x.json||"{}")}catch(e){}
+  return {at:x.at,late:!!x.late,sid:norm(x.sid),fac:String(x.fac||"").trim(),name:String(x.name||"").trim(),d}});
+ ALL=rows.filter(r=>$("showTest").checked||!isTest(r));
+ const by=new Map();
+ ALL.forEach(r=>{const k=r.sid||("名前:"+r.name);if(!by.has(k))by.set(k,[]);by.get(k).push(r)});
+ STU=[...by.values()].map(list=>{list.sort((a,b)=>new Date(a.at)-new Date(b.at));const last=list[list.length-1];
+  return {...last,subs:list.length,firstAt:list[0].at,anyOnTime:list.some(x=>!x.late),key:last.sid||last.name}});
+ STU.sort((a,b)=>new Date(a.firstAt)-new Date(b.firstAt));
+ STU.forEach((s,i)=>s.alias="学生"+(i+1));
+}
+function who(s){return $("hide").checked?s.alias:s.name||s.alias}
+function whoLine(s){const h=$("hide").checked;return `<span><b data-stu="${esc(s.key)}">${esc(who(s))}</b>${h?"":"　"+esc(s.fac)}</span><span>${s.late?'<span class="late">締切後</span> ':""}${fmt(s.at)}${s.subs>1?"（"+s.subs+"回目）":""}</span>`}
+function hl(t){const q=$("q").value.trim();let h=esc(t);if(!q)return h;const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return h.replace(new RegExp(e,"g"),m=>"<mark>"+m+"</mark>")}
+function matchQ(...ts){const q=$("q").value.trim();return !q||ts.some(t=>String(t??"").includes(q))}
+function countBy(arr){const m={};arr.forEach(x=>{if(x!=null&&x!=="")m[x]=(m[x]||0)+1});return m}
+function bars(order,counts,opt={}){const max=Math.max(1,...order.map(k=>counts[k]||0));
+ return `<div class="bars${opt.wrap?" wrap":""}">${order.map(k=>{const n=counts[k]||0;return `<span class="lab${opt.click?" click":""}${opt.sel===k?" sel":""}" ${opt.click?`data-${opt.click}="${esc(k)}"`:""}>${esc(k)}</span><span class="track"><span class="fill" style="width:${n/max*100}%;display:block" title="${esc(k)}：${n}人"></span></span><span class="v">${n}人</span>`}).join("")}</div>`}
+function kwChips(id,list){const on=kwFilter[id]||null;return `<div class="chips">${["すべて",...list].map(k=>`<button data-kwf="${id}" data-k="${esc(k)}" class="${(k==="すべて"&&!on)||on===k?"on":""}">${esc(k)}</button>`).join("")}</div>`}
+
+// ===== 各ページ =====
+function rOver(){
+ const n=STU.length, late=STU.filter(s=>!s.anyOnTime).length, resub=STU.filter(s=>s.subs>1).length;
+ const done=STU.filter(s=>filled(s.d.summary)).length;
+ const days=countBy(ALL.map(r=>{const d=new Date(r.at);return `${d.getMonth()+1}/${d.getDate()}`}));
+ const dayKeys=Object.keys(days).sort((a,b)=>{const[x1,y1]=a.split("/").map(Number),[x2,y2]=b.split("/").map(Number);return x1-x2||y1-y2});
+ const fac=countBy(STU.map(s=>s.fac||"（未記入）"));
+ const facKeys=Object.keys(fac).sort((a,b)=>fac[b]-fac[a]);
+ const kws=countBy(STU.flatMap(s=>[...new Set([...(s.d.step1?.cards||[]),...(s.d.step2?.keywords||[]),...(s.d.step2?.voices||[]).flatMap(v=>v.keywords||[])])]));
+ const vs=countBy(STU.flatMap(s=>(s.d.step2?.voices||[]).map(v=>v.voice)));
+ const recent=[...STU].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,6);
+ $("s-over").innerHTML=`<h2>概観</h2><p class="lead">同じ学籍番号の再提出は1人として数え、最後の提出を使っています。締切は ${fmt(RAW.deadline)}（締切後も受付）。</p>
+ <div class="tiles">
+  <div class="tile"><div class="n">${n}</div><div class="l">提出した学生（重複を除く）</div></div>
+  <div class="tile"><div class="n">${n-late}</div><div class="l">うち締切内に提出</div></div>
+  <div class="tile"><div class="n">${late}</div><div class="l">締切後にだけ提出</div></div>
+  <div class="tile"><div class="n">${ALL.length}</div><div class="l">提出の延べ件数（再提出${resub}人）</div></div>
+  <div class="tile"><div class="n">${done}</div><div class="l">まとめの一文まで書いた人</div></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><h3>学生が使ったキーワード（1-2・2-2・2-3のどこかで選んだ人数）</h3>${bars(KW,kws)}</div>
+  <div class="panel"><h3>応えようとした声（2-1）</h3>${bars(VOICES.map(v=>v[0]),vs)}
+   <h3 style="margin-top:16px">学部</h3>${facKeys.length?bars(facKeys,fac):'<p class="muted">まだ提出がありません</p>'}</div>
+  <div class="panel"><h3>日ごとの提出（延べ）</h3>${dayKeys.length?bars(dayKeys,days):'<p class="muted">まだ提出がありません</p>'}</div>
+  <div class="panel"><h3>最近の「まとめ」の一文</h3>${recent.filter(s=>filled(s.d.summary)).map(s=>`<div class="a" style="margin-bottom:8px"><div class="who">${whoLine(s)}</div><div class="txt">${esc(s.d.summary)}</div></div>`).join("")||'<p class="muted">まだありません</p>'}</div>
+ </div>`;
+}
+function rFirst(){
+ const c=countBy(STU.map(s=>s.d.first?.item));
+ const list=STU.filter(s=>filled(s.d.first?.text)&&(!firstFilter||s.d.first.item===firstFilter)&&matchQ(s.d.first.text,s.name));
+ $("s-first").innerHTML=`<h2>最初の見立て</h2><p class="lead">学ぶ前に「気になった評価方法」と「思ったこと」。場面の名前を押すと、その場面を選んだ人だけに絞れます。</p>
+ <div class="panel">${bars(ITEMS,c,{click:"first",sel:firstFilter})}${firstFilter?`<p class="note"><button data-first="">絞り込みを解除</button></p>`:""}</div>
+ <p class="note">${list.length}件</p><div class="ans">${list.map(s=>`<div class="a"><div class="who">${whoLine(s)}</div><span class="tag vtag">${esc(s.d.first.item||"")}</span><div class="txt">${hl(s.d.first.text)}</div></div>`).join("")}</div>`;
+}
+function rQuiz(){
+ $("s-quiz").innerHTML=`<h2>確認問題</h2><p class="lead">最初に選んだ答えの分布（●が正答）と、最終的に正答した人数。最初につまずいた選択肢が、学生の素朴な考えの手がかりになります。</p>
+ <div class="grid2">${QUIZ.map((q,i)=>{const st=STU.map(s=>(s.d.quiz||[])[i]).filter(x=>x&&x.first!=null&&x.first!=="");
+  const fc=countBy(st.map(x=>q.o[+x.first]));const fin=STU.filter(s=>(s.d.quiz||[])[i]?.correct).length;const firstOk=st.filter(x=>+x.first===q.a).length;
+  const reasons=STU.filter(s=>filled((s.d.quiz||[])[i]?.reason));
+  return `<div class="panel"><h3>${esc(q.t)}</h3>${bars(q.o.map((o,j)=>(j===q.a?"● ":"")+o),Object.fromEntries(q.o.map((o,j)=>[(j===q.a?"● ":"")+o,fc[o]||0])),{wrap:q.o.some(o=>o.length>12)})}
+  <p class="note">最初から正答 ${firstOk}/${st.length}人　最終的に正答 ${fin}/${STU.length}人</p>
+  ${reasons.length?`<details><summary class="note">理由の記述（${reasons.length}件）</summary>${reasons.map(s=>`<div class="a" style="margin-top:6px"><div class="who">${whoLine(s)}</div><div class="txt">${hl(s.d.quiz[i].reason)}</div></div>`).join("")}</details>`:""}</div>`}).join("")}</div>`;
+}
+function rSort(){
+ const rows=ITEMS.map((it,i)=>`<tr><td class="it">${esc(it)}</td>${SORT.map((opts,a)=>{
+   const vals=STU.map(s=>((s.d.step1?.sort||[]).find(x=>x.item===it)||{})[SORTK[a]]).filter(filled);const c=countBy(vals);const tot=vals.length||1;
+   return `<td class="cell"><div class="stack">${opts.map((o,j)=>c[o]?`<span style="flex:${c[o]};background:${COLORS[j]}" title="${esc(o)}：${c[o]}人" data-sort="${i}|${a}|${esc(o)}"></span>`:"").join("")}</div><div class="mini">${opts.filter(o=>c[o]).map(o=>`${esc(o)} ${c[o]}`).join("・")||"未回答"}</div></td>`}).join("")}</tr>`).join("");
+ let sel="";
+ if(sortSel){const[i,a,o]=sortSel;const ss=STU.filter(s=>((s.d.step1?.sort||[]).find(x=>x.item===ITEMS[i])||{})[SORTK[a]]===o);
+  sel=`<div class="panel"><h3>「${esc(ITEMS[i])}」を「${esc(o)}」とした人（${ss.length}人）<button data-sort="" style="float:right">閉じる</button></h3>${ss.map(s=>`<span class="tag" style="cursor:pointer" data-stu="${esc(s.key)}">${esc(who(s))}</span>`).join("")}</div>`}
+ $("s-sort").innerHTML=`<h2>1-1 仕分け：考えが分かれているところ</h2><p class="lead">8つの評価方法を3つの軸で仕分けた結果。色の帯が混ざっているところほど、学生の見方が分かれています。帯を押すと、そう考えた学生が分かります（考えの違う学生同士を組ませるときの手がかりに）。</p>
+ ${SORT.map((o,a)=>`<div class="legend"><b style="color:var(--ink)">${SORTH[a]}：</b>${o.map((x,j)=>`<span><i style="background:${COLORS[j]}"></i>${esc(x)}</span>`).join("")}</div>`).join("")}
+ ${sel}<div class="panel" style="overflow-x:auto"><table class="sort"><thead><tr><th>評価方法</th>${SORTH.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function rIssue(){
+ const c=countBy(STU.flatMap(s=>s.d.step1?.cards||[]));const f=kwFilter.issue;
+ const list=STU.filter(s=>filled(s.d.step1?.explanation)&&(!f||(s.d.step1.cards||[]).includes(f))&&matchQ(s.d.step1.explanation,s.name));
+ $("s-issue").innerHTML=`<h2>1-2 この学校の評価の課題</h2><p class="lead">「選んだ考え方によれば、この学校は〜という点で課題だ」。どの考え方を手がかりにしたかで絞れます。</p>
+ <div class="panel">${bars(KW,c)}</div>${kwChips("issue",KW.filter(k=>c[k]))}
+ <p class="note">${list.length}件</p><div class="ans">${list.map(s=>`<div class="a"><div class="who">${whoLine(s)}</div>${(s.d.step1.cards||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}<div class="txt">${hl(s.d.step1.explanation)}</div></div>`).join("")}</div>`;
+}
+function rVoice(){
+ const c=countBy(STU.flatMap(s=>(s.d.step2?.voices||[]).map(v=>v.voice)));
+ const vlist=voiceFilter?[VOICES.find(v=>v[0]===voiceFilter)]:VOICES;
+ $("s-voice").innerHTML=`<h2>2-1・2-2 声への応答</h2><p class="lead">学校の中の6つの声に、学生がどう応えようとしたか。声の名前を押すと、その声への応答だけを表示します。</p>
+ <div class="panel">${bars(VOICES.map(v=>v[0]),c,{click:"voice",sel:voiceFilter})}${voiceFilter?`<p class="note"><button data-voice="">すべての声を表示</button></p>`:""}</div>
+ ${vlist.map(v=>{const rs=STU.map(s=>({s,r:(s.d.step2?.voices||[]).find(x=>x.voice===v[0])})).filter(x=>x.r&&filled(x.r.response)&&matchQ(x.r.response,x.s.name));
+  return `<div class="panel"><h3>${esc(v[0])}（${rs.length}人）</h3><p class="note" style="margin-top:-4px">${esc(v[1])}</p><div class="ans">${rs.map(({s,r})=>`<div class="a"><div class="who">${whoLine(s)}</div>${(r.keywords||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}<div class="txt">${hl(r.response)}</div></div>`).join("")||'<p class="muted">まだありません</p>'}</div></div>`}).join("")}`;
+}
+function rPlan(){
+ const c=countBy(STU.flatMap(s=>s.d.step2?.keywords||[]));const f=kwFilter.plan;
+ const list=STU.filter(s=>filled(s.d.step2?.overall)&&(!f||(s.d.step2.keywords||[]).includes(f))&&matchQ(s.d.step2.overall,s.name));
+ $("s-plan").innerHTML=`<h2>2-3 学校全体の改善案</h2><p class="lead">サンプル野高校の評価方法を全体としてどう直すか。使ったキーワードで絞れます。</p>
+ <div class="panel">${bars(KW,c)}</div>${kwChips("plan",KW.filter(k=>c[k]))}
+ <p class="note">${list.length}件</p><div class="ans">${list.map(s=>`<div class="a"><div class="who">${whoLine(s)}</div>${(s.d.step2.keywords||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}<div class="txt">${hl(s.d.step2.overall)}</div></div>`).join("")}</div>`;
+}
+function rSum(){
+ const list=STU.filter(s=>filled(s.d.summary)&&matchQ(s.d.summary,s.name));
+ $("s-sum").innerHTML=`<h2>まとめの一文</h2><p class="lead">「サンプル野高校の評価は、これまで〜だった。これからは〜にしたい」。全員分を一覧できます。</p>
+ <p class="note">${list.length}件</p><div class="ans">${list.map(s=>`<div class="a"><div class="who">${whoLine(s)}</div><div class="txt">${hl(s.d.summary)}</div></div>`).join("")}</div>`;
+}
+function progress(d){const s1=d.step1||{},s2=d.step2||{},q=d.quiz||[];
+ return [["見立て",filled(d.first?.text)],["確認問題",q.length&&q.every(x=>x.correct)],["1-1",(s1.sort||[]).length&&s1.sort.every(x=>filled(x.direct)&&filled(x.function)&&filled(x.quality))],["1-2",filled(s1.explanation)],["2-2",(s2.voices||[]).length&&s2.voices.every(v=>filled(v.response))],["2-3",filled(s2.overall)],["まとめ",filled(d.summary)]]}
+let listSort={k:"firstAt",dir:1};
+function rList(){
+ const cols=[["alias","No."],["name","氏名"],["sid","学籍番号"],["fac","学部"],["at","最後の提出"],["subs","回数"],["prog","取り組み"]];
+ const arr=STU.filter(s=>matchQ(s.name,s.sid,s.fac,JSON.stringify(s.d))).slice().sort((a,b)=>{const k=listSort.k;const x=k==="alias"?+a.alias.slice(2):k==="prog"?progress(a.d).filter(p=>p[1]).length:a[k],y=k==="alias"?+b.alias.slice(2):k==="prog"?progress(b.d).filter(p=>p[1]).length:b[k];return (x>y?1:x<y?-1:0)*listSort.dir});
+ const h=$("hide").checked;
+ $("s-list").innerHTML=`<h2>学生一覧</h2><p class="lead">名前を押すと、その学生の回答をすべて表示します。「取り組み」の●は、見立て・確認問題・1-1・1-2・2-2・2-3・まとめ を書き終えているかどうかです（評価のためではなく、どこまで進んだかの目安）。</p>
+ <div style="overflow-x:auto"><table class="list"><thead><tr>${cols.filter(c=>!h||!["name","sid"].includes(c[0])).map(c=>`<th data-ls="${c[0]}">${c[1]}${listSort.k===c[0]?(listSort.dir>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>
+ ${arr.map(s=>`<tr><td>${s.alias}</td>${h?"":`<td><b data-stu="${esc(s.key)}" style="cursor:pointer;text-decoration:underline dotted">${esc(s.name)}</b></td><td>${esc(s.sid)}</td>`}<td>${esc(s.fac)}</td><td>${s.late?'<span class="late" style="color:var(--warn)">締切後</span> ':""}${fmt(s.at)}</td><td>${s.subs}</td><td class="prog">${progress(s.d).map(p=>`<span class="dot${p[1]?" ok":""}" title="${p[0]}"></span>`).join("")}${h?` <button data-stu="${esc(s.key)}">見る</button>`:""}</td></tr>`).join("")}
+ </tbody></table></div>`;
+}
+function openStu(key){const s=STU.find(x=>x.key===key);if(!s)return;const d=s.d,s1=d.step1||{},s2=d.step2||{};
+ const T=(t)=>filled(t)?`<div class="txt">${esc(t)}</div>`:'<p class="muted">（未記入）</p>';
+ $("dlgBody").innerHTML=`<button class="close" onclick="document.getElementById('dlg').close()">閉じる</button>
+ <h2>${esc(who(s))}</h2><p class="note">${$("hide").checked?"":esc(s.sid)+"　"+esc(s.fac)+"　"}最後の提出 ${fmt(s.at)}${s.late?"（締切後）":""}　提出${s.subs}回</p>
+ <h3>最初の見立て：${esc(d.first?.item||"")}</h3>${T(d.first?.text)}
+ <h3>確認問題（最初の答え → 最終）</h3><p style="font-size:13px;margin:0">${(d.quiz||[]).map((q,i)=>`${i+1}：${q.first==null||q.first===""?"-":QUIZ[i]?.o[+q.first]??q.first} → ${q.correct?"○":"×"}`).join("<br>")}</p>
+ <h3>1-1 仕分け</h3><table class="sort"><tr><th></th>${SORTH.map(x=>`<th>${x}</th>`).join("")}</tr>${(s1.sort||[]).map(x=>`<tr><td class="it">${esc(x.item)}</td><td>${esc(x.direct)}</td><td>${esc(x.function)}</td><td>${esc(x.quality)}</td></tr>`).join("")}</table>
+ <h3>1-2 課題（${esc((s1.cards||[]).join("、"))}）</h3>${T(s1.explanation)}
+ ${(s2.voices||[]).map(v=>`<h3>2-2 【${esc(v.voice)}】（${esc((v.keywords||[]).join("、"))}）</h3>${T(v.response)}`).join("")||"<h3>2-2</h3><p class='muted'>（未記入）</p>"}
+ <h3>2-3 全体の改善案（${esc((s2.keywords||[]).join("、"))}）</h3>${T(s2.overall)}
+ <h3>まとめ</h3>${T(d.summary)}`;
+ $("dlg").showModal();}
+
+const R={over:rOver,first:rFirst,quiz:rQuiz,sort:rSort,issue:rIssue,voice:rVoice,plan:rPlan,sum:rSum,list:rList};
+function render(){if(!RAW)return;$("loading").style.display="none";
+ $("nav").innerHTML=TABS.map(([k,l])=>`<a data-tab="${k}" class="${tab===k?"on":""}">${l}</a>`).join("");
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="s-"+tab));
+ R[tab]();
+ $("meta").textContent=`提出 ${STU.length}人（重複除く）｜${fmt(RAW.now)} 時点`;}
+function load(){$("meta").textContent="読み込み中…";
+ if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(t=>{RAW=JSON.parse(t);build();render()}).withFailureHandler(e=>{$("loading").innerHTML='<p class="err">読み込めませんでした：'+esc(e.message||e)+'</p>'}).getData()}
+ else if(window.MOCK){RAW=window.MOCK;build();render()}}
+
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data-stu],[data-first],[data-voice],[data-kwf],[data-sort],[data-ls]");if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;render();window.scrollTo(0,0)}
+ else if(t.dataset.stu!==undefined)openStu(t.dataset.stu);
+ else if(t.dataset.first!==undefined){firstFilter=t.dataset.first===firstFilter?null:(t.dataset.first||null);render()}
+ else if(t.dataset.voice!==undefined){voiceFilter=t.dataset.voice===voiceFilter?null:(t.dataset.voice||null);render()}
+ else if(t.dataset.kwf){kwFilter[t.dataset.kwf]=t.dataset.k==="すべて"?null:t.dataset.k;render()}
+ else if(t.dataset.sort!==undefined){sortSel=t.dataset.sort?t.dataset.sort.split("|").map((x,i)=>i<2?+x:x):null;render()}
+ else if(t.dataset.ls){listSort=listSort.k===t.dataset.ls?{k:t.dataset.ls,dir:-listSort.dir}:{k:t.dataset.ls,dir:1};render()}});
+$("q").addEventListener("input",render);
+$("hide").addEventListener("change",render);
+$("showTest").addEventListener("change",()=>{build();render()});
+$("reload").addEventListener("click",load);
+load();
+</script>
+</body>
+</html>
