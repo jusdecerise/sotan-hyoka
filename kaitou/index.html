@@ -47,6 +47,17 @@ select,input{font:inherit;font-size:15px;min-height:40px;padding:4px 8px;border:
 .note{font-size:14px;color:var(--sub)}
 .btn{font:inherit;font-weight:700;min-height:42px;padding:6px 16px;border-radius:6px;border:1.5px solid var(--deep);background:var(--deep);color:#fff;cursor:pointer}
 .err{color:var(--acc);font-size:14px}
+.recap{border:1.5px solid var(--line);border-radius:8px;padding:6px 14px;margin:16px 0 4px;background:var(--paper)}
+.recap summary{cursor:pointer;font-weight:900;font-size:17px;min-height:40px;display:flex;align-items:center;flex-wrap:wrap}
+.recap h3{font-size:17px;font-weight:700;margin:16px 0 6px}
+.box{border:1.5px solid var(--tab);border-radius:6px;margin:20px 0 12px;padding:18px 14px 10px;position:relative;background:var(--bg)}
+.box>.tab{position:absolute;top:-13px;left:12px;background:var(--tab);color:#fff;font-weight:700;font-size:14px;padding:1px 12px;border-radius:4px}
+ul.dia{list-style:none;padding:0;margin:0}ul.dia li{position:relative;padding-left:1.3em;margin:.35em 0}
+ul.dia li::before{content:"◆";position:absolute;left:0;color:var(--deep);font-size:.8em;top:.18em}
+.scroll{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--soft)}
+.facts{min-width:760px}.facts td:first-child{font-weight:700;min-width:8em}
+.fictbox{border:2px solid var(--acc);border-radius:6px;padding:8px 12px;margin:10px 0;font-size:14px}.fictbox b{color:var(--acc)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -57,6 +68,26 @@ select,input{font:inherit;font-size:15px;min-height:40px;padding:4px 8px;border:
 <h1>みんなの回答を見る（Step2）</h1>
 <p class="lead">サンプル野高校の声に、みんながどう応えたかを読めます。<b>名前や学籍番号は表示されません。</b>番号（No.）は表示のための通し番号です。</p>
 </header>
+<details class="recap" open>
+<summary>サンプル野高校のおさらい（目標・3年間の流れ・いまの評価方法）<span class="note">　クリックで開閉</span></summary>
+<div class="fictbox"><b>サンプル野高校は架空の学校です。</b>由布高等学校の公開資料をもとに授業用に改変しています。</div>
+<h3>① 学校の目標</h3>
+<div class="box"><span class="tab">サンプル野高校の目標</span>
+<ul class="dia">
+<li>校訓「誠実・友愛・努力」。重点目標は（1）探究的な学び（地域課題を教材に探究的に学ぶ生徒の育成）、（2）協働（人間関係力の育成）、（3）地域貢献（未来の地域社会を生きる一員として進学力・就職力を育てる）</li>
+<li>総合的な探究の時間の目標：サンプル市の魅力を発見し課題を解決していく探究を通して、（1）探究し発表する力がキャリア形成に重要だと自覚する、（2）<span class="kw">問いを見いだし</span>、情報を整理・分析して論理的にまとめ、説得力のある提言を発表する、（3）互いのよさを生かして協働し、新たな価値を創造して進路実現に生かそうとする</li>
+</ul></div>
+<h3>② 3年間の活動の流れ（各学年35時間）</h3>
+<div class="scroll"><table>
+<thead><tr><th>学年</th><th>探究課題</th><th>主な活動</th></tr></thead>
+<tbody>
+<tr><td>1年</td><td>サンプル市の魅力や課題を見つける</td><td>地域の人への聞き取り（グループ）→ 2月に、1年間のまとめのポスターセッション</td></tr>
+<tr><td>2年</td><td>サンプル市の抱える課題を解決する方策を探る</td><td>職業調べとインターンシップ → 地域の人・市役所職員の話 → 3月に解決策のポスターセッション</td></tr>
+<tr><td>3年</td><td>自分の進路を通してサンプル市の未来にどう貢献できるかを考える</td><td>7月にプレゼン発表 → 卒業論文の作成 → 卒業論文集と発表</td></tr>
+</tbody></table></div>
+<h3>③ いまの評価方法（評価方法の一覧表）</h3>
+<div class="scroll"><table class="facts"><thead><tr><th>場面</th><th>何を評価しているか</th><th>誰が</th><th>何をもとに</th><th>結果をどう使っているか</th></tr></thead><tbody id="factBody"></tbody></table></div>
+</details>
 <div class="tabs" role="tablist">
 <button role="tab" aria-selected="true" data-tab="voice">声ごとに見る</button>
 <button role="tab" aria-selected="false" data-tab="overall">全体の改善案（2-3）</button>
@@ -109,6 +140,15 @@ const VOICES=[
  ["地域の方","地","#9a6a12","毎回呼んでもらうのはうれしいけど、<span class=kw>感想カード</span>には「よく調べていた」としか書けない。何を見てあげればいいのか教えてほしい。"],
  ["教務主任","教","#546274","国の審議まとめ（案）では、総合で細かな評価場面の設定や過度な評価材料の収集は求めない方向だ。評価を増やすより絞りたい。"]];
 const KW=["直接評価","間接評価","形成的評価","総括的評価","多面的な評価","評価者の組み合わせ","課題の質","プロセスの質","成果の質","個人内評価","妥当性","信頼性","モデレーション","カリキュラム評価"];
+const FACTS=[
+ ["毎時間の終わり（全学年）","その時間の取り組み","生徒本人","<span class=kw>振り返りシート</span>：次の5項目を5段階で自己評価＋自由記述「今日の感想」<br>①課題に関心をもって取り組めた　②必要な情報を集められた　③自分の考えをまとめられた　④友達と協力できた　⑤次にやりたいことが見つかった","担任が回収し、学年末の所見を書くときに参照。生徒には返していない","振り返りシート"],
+ ["各単元の終わり（全学年）","グループ活動でのメンバーの貢献","同じグループの生徒","<span class=kw>相互評価シート</span>：「話し合いに参加した」「役割を果たした」を5段階","集計して担任が保管","相互評価シート"],
+ ["ポスターセッション（1年生は2月、2年生は3月に、それぞれ1回）","声の大きさ、ポスターの見やすさ、時間を守ったか、聞く態度","教員と聞き手の生徒","<span class=kw>ポスターの評価シート</span>（5段階）","集計した点数を学期末に生徒へ渡す","ポスターの評価シート"],
+ ["ポスターセッション（同じ日）","発表の感想","招いた地域の方","自由記述の<span class=kw>感想カード</span>","生徒に渡す","地域の方の感想カード"],
+ ["2年 インターンシップ（3日間）","関心・意欲・態度","担任","出席状況、事業所の評価票、報告書の提出","所見に反映","インターンシップの評価"],
+ ["3年間","学びの蓄積","担任","<span class=kw>キャリアデザインノート</span>（ワークシートや振り返りを綴じたもの）","年度末に提出の有無を確認","キャリアデザインノート"],
+ ["各学年の年度末","3年間で目指す姿（問いを立てる、情報を集める、まとめて伝える）の到達段階","担任","<span class=kw>長期ルーブリック</span>：3年間で目指す姿を段階で示した表（研究主任が作成し、年度初めに全員に配布）","担任が生徒ごとに段階に○をつけて保管。生徒が自分で使う場面はない","長期ルーブリック"],
+ ["3年 卒業論文","論文の完成度","担任","<span class=kw>卒業論文</span>の完成稿（字数・期限・内容）","単位認定と所見に使う","卒業論文"]];
 const ENDPOINT="https://script.google.com/macros/s/AKfycbzx-uwfu8l94BoYe1K1qhOK8JDQbF8bTIEqQOQBQUdBURqwIE6aEeB4xNCTSeodZzUqfQ/exec";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -138,6 +178,7 @@ function showMine(a,el,label){el.innerHTML=`<p class="note">${label}</p>`+(a.voi
 function localMine(){try{const st=JSON.parse(localStorage.getItem("sotan-hyoka-v3")||"null");if(!st||!(st.voices||[]).length&&!st.q23)return null;const kw=st.kw||{};
  return {voices:(st.voices||[]).map(i=>({voice:VOICES[i][0],response:st["resp"+i]||"",keywords:kw["kw"+i]||[]})),overall:st.q23||"",keywords:kw.kwAll||[]}}catch(e){return null}}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["voice","overall","mine"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab)});
+document.getElementById("factBody").innerHTML=FACTS.map(r=>"<tr>"+r.slice(0,5).map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("");
 $("sortV").onchange=renderV;$("sortO").onchange=renderO;
 const lm=localMine();if(lm)showMine(lm,$("mineLocal"),"この端末に保存されている、あなたの回答です（提出した内容と違う場合は、下から呼び出してください）。");
 $("mbtn").onclick=async()=>{$("merr").textContent="";$("mbtn").disabled=true;try{const r=await (await fetch(ENDPOINT+"?action=mine&sid="+encodeURIComponent($("msid").value)+"&name="+encodeURIComponent($("mname").value))).json();
