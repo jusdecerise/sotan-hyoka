@@ -48,9 +48,57 @@ function doPost(e) {
   }
 }
 
-// 動作確認用：ブラウザでウェブアプリURLを開くと表示される
-function doGet() {
+// action なし：動作確認用。action=answers：みんなの回答（匿名）。action=mine：本人の回答（学籍番号＋氏名が一致したときだけ）
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.action === 'answers') return out({ ok: true, answers: anonymousAnswers() });
+  if (p.action === 'mine') return out(myAnswer(p.sid, p.name));
   return out({ ok: true, message: '受付中', deadline: DEADLINE });
+}
+
+const TEST_RE = /テスト|ﾃｽﾄ|test|ｔｅｓｔ|試し|ダミー/i;
+const norm = x => String(x || '').replace(/[\s　]/g, '').normalize('NFKC').toUpperCase();
+
+// 学生ごとに最新の1件（締切内を優先、なければ締切後）を、Step2の構造で返す
+function latestRecords() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const map = {};
+  [SHEET_LATE, SHEET_LATEST].forEach(name => { // 締切内で上書きして優先する
+    const sh = ss.getSheetByName(name);
+    if (!sh || sh.getLastRow() < 2) return;
+    sh.getRange(2, 1, sh.getLastRow() - 1, HEADERS.length).getValues().forEach(r => {
+      const sid = String(r[3] || '').trim(), nm = String(r[5] || '').trim();
+      if (TEST_RE.test(sid) || TEST_RE.test(nm)) return;
+      let d = {};
+      try { d = JSON.parse(r[23] || '{}'); } catch (err) { return; }
+      map[norm(sid) || norm(nm)] = { sid: sid, name: nm, d: d };
+    });
+  });
+  return Object.keys(map).map(k => map[k]);
+}
+
+function step2(d) {
+  const s2 = d.step2 || {};
+  return {
+    voices: (s2.voices || []).filter(v => v && v.voice).map(v => ({ voice: v.voice, response: String(v.response || ''), keywords: v.keywords || [] })),
+    overall: String(s2.overall || ''),
+    keywords: s2.keywords || []
+  };
+}
+
+// 氏名・学籍番号・学部・時刻は返さない。順番もシャッフルする
+function anonymousAnswers() {
+  const list = latestRecords().map(x => step2(x.d)).filter(a => a.voices.length || a.overall.trim());
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = list[i]; list[i] = list[j]; list[j] = t; }
+  return list.map((a, i) => Object.assign({ no: i + 1 }, a));
+}
+
+function myAnswer(sid, name) {
+  const s = norm(sid), n = norm(name);
+  if (!s || !n) return { ok: false, error: '学籍番号と氏名を入れてください。' };
+  const hit = latestRecords().filter(x => norm(x.sid) === s && norm(x.name) === n)[0];
+  if (!hit) return { ok: false, error: '見つかりませんでした。提出したときと同じ学籍番号・氏名か確かめてください。' };
+  return { ok: true, answer: step2(hit.d) };
 }
 
 function toRow(d, at, id, late) {

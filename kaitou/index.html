@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みんなの回答を見る｜総探の評価を見直す</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1620);--ink:light-dark(#1b2a41,#e5ecf4);--sub:light-dark(#566579,#a6b3c2);--line:light-dark(#d5dde7,#2b3a4d);--tab:light-dark(#1f9fe0,#3aa9e6);--deep:light-dark(#1764b5,#6cb6f0);--soft:light-dark(#eef6fd,#16263a);--acc:light-dark(#d9533b,#f08a73);--ok:light-dark(#1d7a4c,#5cc893);--paper:light-dark(#fafbfd,#141e2b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw) 60px}
+header{border-bottom:2px solid var(--ink);padding:24px 0 14px}
+.course{font-size:14px;color:var(--sub);margin:0}
+h1{font-weight:900;font-size:clamp(24px,4vw,36px);line-height:1.3;margin:6px 0 6px}
+.lead{margin:0;color:var(--sub);font-size:15px}
+h2{display:flex;align-items:flex-start;gap:10px;font-weight:900;font-size:clamp(20px,2.8vw,26px);line-height:1.35;margin:26px 0 8px}
+h2::before{content:"";flex:none;width:0;height:0;margin-top:.25em;border-top:.45em solid transparent;border-bottom:.45em solid transparent;border-left:.7em solid var(--deep)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;font:inherit;font-weight:700;font-size:15px;min-height:42px;padding:4px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.vbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin:10px 0}
+.vbtns button{display:flex;align-items:center;gap:8px;font:inherit;font-weight:700;text-align:left;min-height:52px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.vbtns button[aria-pressed=true]{border-color:var(--deep);background:var(--soft)}
+.vbtns small{display:block;font-weight:400;color:var(--sub);font-size:13px;line-height:1.3}
+.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
+.quote{border-left:4px solid var(--tab);background:var(--paper);padding:10px 14px;margin:10px 0}
+.kw{color:var(--deep);font-weight:700}
+.tools{border:1.5px solid var(--tab);border-radius:8px;padding:14px;margin:14px 0;position:relative}
+.tools .lab{font-weight:700;font-size:14px;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:14px;min-height:36px;padding:2px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.chips button .n{opacity:.7;margin-left:4px;font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:14px}
+select,input{font:inherit;font-size:15px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.count{font-size:14px;color:var(--sub);margin:6px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.card .no{font-size:13px;color:var(--sub);font-weight:700}
+.card p{margin:.3em 0 .5em;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:12.5px;padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--deep);border:1px solid var(--line)}
+.tag.hit{background:var(--deep);color:#fff;border-color:var(--deep)}
+.mine{border-color:var(--acc)}
+.mine .no{color:var(--acc)}
+.note{font-size:14px;color:var(--sub)}
+.btn{font:inherit;font-weight:700;min-height:42px;padding:6px 16px;border-radius:6px;border:1.5px solid var(--deep);background:var(--deep);color:#fff;cursor:pointer}
+.err{color:var(--acc);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="course">教育課程論　オンデマンド課題「総合的な探究の時間の評価を見直そう」</p>
+<h1>みんなの回答を見る（Step2）</h1>
+<p class="lead">サンプル野高校の声に、みんながどう応えたかを読めます。<b>名前や学籍番号は表示されません。</b>番号（No.）は表示のための通し番号です。</p>
+</header>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="voice">声ごとに見る</button>
+<button role="tab" aria-selected="false" data-tab="overall">全体の改善案（2-3）</button>
+<button role="tab" aria-selected="false" data-tab="mine">自分の回答</button>
+</div>
+<p id="status" class="note">読み込み中…</p>
+
+<section id="tab-voice">
+<h2>どの声への応答を読む？</h2>
+<div class="vbtns" id="vbtns"></div>
+<div class="quote" id="vquote"></div>
+<div class="tools">
+<p class="lab">キーワードで絞る・並べる（複数選ぶと、すべて使っている回答だけ）</p>
+<div class="chips" id="kwV"></div>
+<div class="row"><label>並べ方 <select id="sortV"><option value="kw">選んだキーワードを多く使っている順</option><option value="len">文章が長い順</option><option value="no">番号順</option></select></label></div>
+</div>
+<p class="count" id="cntV"></p>
+<div id="listV"></div>
+</section>
+
+<section id="tab-overall" hidden>
+<h2>全体の改善案（問題2-3）</h2>
+<div class="tools">
+<p class="lab">キーワードで絞る・並べる（複数選ぶと、すべて使っている回答だけ）</p>
+<div class="chips" id="kwO"></div>
+<div class="row"><label>並べ方 <select id="sortO"><option value="kw">選んだキーワードを多く使っている順</option><option value="len">文章が長い順</option><option value="no">番号順</option></select></label></div>
+</div>
+<p class="count" id="cntO"></p>
+<div id="listO"></div>
+</section>
+
+<section id="tab-mine" hidden>
+<h2>自分の回答</h2>
+<div id="mineLocal"></div>
+<div id="mineForm" class="tools">
+<p class="lab">提出したときの学籍番号と氏名を入れると、自分の回答だけが表示されます。</p>
+<div class="row"><input id="msid" placeholder="学籍番号" autocomplete="off"><input id="mname" placeholder="氏名" autocomplete="off"><button class="btn" id="mbtn">表示する</button></div>
+<p class="err" id="merr"></p>
+<p class="note">課題に取り組まなかった人は、「声ごとに見る」からみんなの回答を読んで、今日のワークの材料にしてください。</p>
+</div>
+<div id="mineOut"></div>
+</section>
+</div>
+<script>
+const VOICES=[
+ ["1年担任","1","#3b6fb6","毎時間の<span class=kw>振り返りシート</span>は全員分集まるけど、正直読み切れない。5段階はほとんど「4」か「5」で、「今日の感想」も「楽しかった」「頑張った」ばかり。所見に使える言葉が少ない。"],
+ ["研究主任","研","#7a5aa6","各学年の年度末に使う「<span class=kw>長期ルーブリック</span>」は、3年間で目指す姿を段階で示した表で、先進校を参考に私が作って全員に配った。でも実際は、年度末に担任が○をつけるだけで、生徒は配られたことも覚えていない。先進校でも、生徒自身に使わせている先生は8%から3%に減ったそうだ。"],
+ ["3年担任","3","#2f7f6f","3年生の1年間をかけて<span class=kw>卒業論文</span>を書かせているけど、一人一人テーマが違う。完成稿を読むだけでは、この1年でどう伸びたのかは分からない。"],
+ ["2年生徒","生","#c4472f","ポスターセッションの点数はもらうけど、何をどう直せばいいのか分からない。いつも声の大きさのことしか書かれない。"],
+ ["地域の方","地","#9a6a12","毎回呼んでもらうのはうれしいけど、<span class=kw>感想カード</span>には「よく調べていた」としか書けない。何を見てあげればいいのか教えてほしい。"],
+ ["教務主任","教","#546274","国の審議まとめ（案）では、総合で細かな評価場面の設定や過度な評価材料の収集は求めない方向だ。評価を増やすより絞りたい。"]];
+const KW=["直接評価","間接評価","形成的評価","総括的評価","多面的な評価","評価者の組み合わせ","課題の質","プロセスの質","成果の質","個人内評価","妥当性","信頼性","モデレーション","カリキュラム評価"];
+const ENDPOINT="https://script.google.com/macros/s/AKfycbzx-uwfu8l94BoYe1K1qhOK8JDQbF8bTIEqQOQBQUdBURqwIE6aEeB4xNCTSeodZzUqfQ/exec";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let DATA=[],curV=0;const selV=new Set(),selO=new Set();
+const vinfo=n=>VOICES.find(v=>v[0]===n)||[n,"?","#777",""];
+function tags(list,sel){return `<div class="tags">${(list||[]).map(k=>`<span class="tag${sel&&sel.has(k)?" hit":""}">${esc(k)}</span>`).join("")}</div>`}
+function chipRow(el,sel,items,rerender){const cnt={};items.forEach(it=>(it.keywords||[]).forEach(k=>cnt[k]=(cnt[k]||0)+1));
+ el.innerHTML=KW.map(k=>`<button type="button" data-k="${k}" aria-pressed="${sel.has(k)}">${k}<span class="n">${cnt[k]||0}</span></button>`).join("");
+ el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);rerender()})}
+function arrange(items,sel,mode,textOf){let r=items.filter(it=>[...sel].every(k=>(it.keywords||[]).includes(k)));
+ const hits=it=>(it.keywords||[]).filter(k=>sel.size?sel.has(k):true).length;
+ if(mode==="kw")r.sort((a,b)=>hits(b)-hits(a)||a.no-b.no);else if(mode==="len")r.sort((a,b)=>textOf(b).length-textOf(a).length);else r.sort((a,b)=>a.no-b.no);return r}
+function vItems(name){const out=[];DATA.forEach(a=>a.voices.forEach(v=>{if(v.voice===name)out.push({no:a.no,response:v.response,keywords:v.keywords})}));return out}
+function renderV(){const v=VOICES[curV];
+ $("vbtns").innerHTML=VOICES.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===curV}"><span class="av" style="background:${x[2]}">${x[1]}</span><span>${x[0]}<small>${vItems(x[0]).length}人が応答</small></span></button>`).join("");
+ $("vbtns").querySelectorAll("button").forEach(b=>b.onclick=()=>{curV=+b.dataset.i;selV.clear();renderV()});
+ $("vquote").innerHTML=`<b>${v[0]}の声</b><br>${v[3]}`;
+ const items=vItems(v[0]);chipRow($("kwV"),selV,items,renderV);
+ const r=arrange(items,selV,$("sortV").value,x=>x.response);
+ $("cntV").textContent=`${items.length}件中 ${r.length}件を表示`;
+ $("listV").innerHTML=r.map(x=>`<div class="card"><div class="no">No.${x.no}</div><p>${esc(x.response)||"（記入なし）"}</p>${tags(x.keywords,selV)}</div>`).join("")||'<p class="note">該当する回答はありません。</p>'}
+function renderO(){const items=DATA.filter(a=>a.overall.trim()).map(a=>({no:a.no,text:a.overall,keywords:a.keywords}));
+ chipRow($("kwO"),selO,items,renderO);const r=arrange(items,selO,$("sortO").value,x=>x.text);
+ $("cntO").textContent=`${items.length}件中 ${r.length}件を表示`;
+ $("listO").innerHTML=r.map(x=>`<div class="card"><div class="no">No.${x.no}</div><p>${esc(x.text)}</p>${tags(x.keywords,selO)}</div>`).join("")||'<p class="note">該当する回答はありません。</p>'}
+function showMine(a,el,label){el.innerHTML=`<p class="note">${label}</p>`+(a.voices.length?a.voices.map(v=>{const i=vinfo(v.voice);return `<div class="card mine"><div class="no"><span class="av" style="background:${i[2]};display:inline-grid;width:26px;height:26px;font-size:12px;vertical-align:middle">${i[1]}</span> ${esc(v.voice)}の声への応答</div><p>${esc(v.response)||"（記入なし）"}</p>${tags(v.keywords)}</div>`}).join(""):'<p class="note">声への応答はまだありません。</p>')+(a.overall?`<div class="card mine"><div class="no">全体の改善案（2-3）</div><p>${esc(a.overall)}</p>${tags(a.keywords)}</div>`:"")}
+function localMine(){try{const st=JSON.parse(localStorage.getItem("sotan-hyoka-v3")||"null");if(!st||!(st.voices||[]).length&&!st.q23)return null;const kw=st.kw||{};
+ return {voices:(st.voices||[]).map(i=>({voice:VOICES[i][0],response:st["resp"+i]||"",keywords:kw["kw"+i]||[]})),overall:st.q23||"",keywords:kw.kwAll||[]}}catch(e){return null}}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["voice","overall","mine"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab)});
+$("sortV").onchange=renderV;$("sortO").onchange=renderO;
+const lm=localMine();if(lm)showMine(lm,$("mineLocal"),"この端末に保存されている、あなたの回答です（提出した内容と違う場合は、下から呼び出してください）。");
+$("mbtn").onclick=async()=>{$("merr").textContent="";$("mbtn").disabled=true;try{const r=await (await fetch(ENDPOINT+"?action=mine&sid="+encodeURIComponent($("msid").value)+"&name="+encodeURIComponent($("mname").value))).json();
+ if(r.ok)showMine(r.answer,$("mineOut"),"提出された、あなたの回答です。");else $("merr").textContent=r.error}catch(e){$("merr").textContent="通信に失敗しました。もう一度試してください。"}$("mbtn").disabled=false};
+(async()=>{try{const r=await (await fetch(ENDPOINT+"?action=answers")).json();if(!r.ok||!r.answers)throw 0;DATA=r.answers;$("status").textContent=`${DATA.length}人分の回答があります。`;renderV();renderO()}catch(e){$("status").textContent="回答を読み込めませんでした。少し待ってから再読み込みしてください。"}})();
+</script>
+</body>
+</html>
