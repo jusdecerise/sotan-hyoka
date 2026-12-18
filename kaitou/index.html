@@ -71,26 +71,6 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid 
 <h1>みんなの回答を見る（Step2）</h1>
 <p class="lead">サンプル野高校の声に、みんながどう応えたかを読めます。<b>名前や学籍番号は表示されません。</b>番号（No.）は表示のための通し番号です。</p>
 </header>
-<details class="recap" open>
-<summary>サンプル野高校のおさらい（目標・3年間の流れ・いまの評価方法）<span class="note">　クリックで開閉</span></summary>
-<div class="fictbox"><b>サンプル野高校は架空の学校です。</b>由布高等学校の公開資料をもとに授業用に改変しています。</div>
-<h3>① 学校の目標</h3>
-<div class="box"><span class="tab">サンプル野高校の目標</span>
-<ul class="dia">
-<li>校訓「誠実・友愛・努力」。重点目標は（1）探究的な学び（地域課題を教材に探究的に学ぶ生徒の育成）、（2）協働（人間関係力の育成）、（3）地域貢献（未来の地域社会を生きる一員として進学力・就職力を育てる）</li>
-<li>総合的な探究の時間の目標：サンプル市の魅力を発見し課題を解決していく探究を通して、（1）探究し発表する力がキャリア形成に重要だと自覚する、（2）<span class="kw">問いを見いだし</span>、情報を整理・分析して論理的にまとめ、説得力のある提言を発表する、（3）互いのよさを生かして協働し、新たな価値を創造して進路実現に生かそうとする</li>
-</ul></div>
-<h3>② 3年間の活動の流れ（各学年35時間）</h3>
-<div class="scroll"><table>
-<thead><tr><th>学年</th><th>探究課題</th><th>主な活動</th></tr></thead>
-<tbody>
-<tr><td>1年</td><td>サンプル市の魅力や課題を見つける</td><td>地域の人への聞き取り（グループ）→ 2月に、1年間のまとめのポスターセッション</td></tr>
-<tr><td>2年</td><td>サンプル市の抱える課題を解決する方策を探る</td><td>職業調べとインターンシップ → 地域の人・市役所職員の話 → 3月に解決策のポスターセッション</td></tr>
-<tr><td>3年</td><td>自分の進路を通してサンプル市の未来にどう貢献できるかを考える</td><td>7月にプレゼン発表 → 卒業論文の作成 → 卒業論文集と発表</td></tr>
-</tbody></table></div>
-<h3>③ いまの評価方法（評価方法の一覧表）</h3>
-<div class="scroll"><table class="facts"><thead><tr><th>場面</th><th>何を評価しているか</th><th>誰が</th><th>何をもとに</th><th>結果をどう使っているか</th></tr></thead><tbody id="factBody"></tbody></table></div>
-</details>
 <div class="tabs" role="tablist">
 <button role="tab" aria-selected="true" data-tab="voice">声ごとに見る</button>
 <button role="tab" aria-selected="false" data-tab="overall">全体の改善案（2-3）</button>
@@ -182,7 +162,7 @@ function showMine(a,el,label){el.innerHTML=`<p class="note">${label}</p>`+(a.voi
 function localMine(){try{const st=JSON.parse(localStorage.getItem("sotan-hyoka-v3")||"null");if(!st||!(st.voices||[]).length&&!st.q23)return null;const kw=st.kw||{};
  return {voices:(st.voices||[]).map(i=>({voice:VOICES[i][0],response:st["resp"+i]||"",keywords:kw["kw"+i]||[]})),overall:st.q23||"",keywords:kw.kwAll||[]}}catch(e){return null}}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["voice","overall","mine"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab)});
-document.getElementById("factBody").innerHTML=FACTS.map(r=>"<tr>"+r.slice(0,5).map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("");
+if(document.getElementById("factBody"))document.getElementById("factBody").innerHTML=FACTS.map(r=>"<tr>"+r.slice(0,5).map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("");
 $("sortV").onchange=renderV;$("sortO").onchange=renderO;
 const lm=localMine();ME=lm;$("meNote").innerHTML=lm?'<b style="color:var(--acc)">この端末に、あなたの課題の回答が保存されています。</b>赤い枠があなたの回答です。':'課題に取り組んだ人は、<a href="../">課題ページ</a>を使った端末・ブラウザで開くと、自分の回答も一緒に表示されます。';
 if(lm){curV=Math.max(0,VOICES.findIndex(v=>v[0]===(lm.voices[0]||{}).voice))}
