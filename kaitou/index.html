@@ -20,9 +20,10 @@ h2::before{content:"";flex:none;width:0;height:0;margin-top:.25em;border-top:.45
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{flex:none;font:inherit;font-weight:700;font-size:15px;min-height:42px;padding:4px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-.vbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin:10px 0}
-.vbtns button{display:flex;align-items:center;gap:8px;font:inherit;font-weight:700;text-align:left;min-height:52px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.vbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:8px;margin:10px 0}
+.vbtns button{display:flex;align-items:flex-start;gap:8px;font:inherit;font-weight:700;text-align:left;min-height:52px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
 .vbtns button[aria-pressed=true]{border-color:var(--deep);background:var(--soft)}
+.vbtns .vq{display:block;font-weight:400;font-size:13px;line-height:1.5;margin:2px 0;color:var(--ink)}
 .vbtns small{display:block;font-weight:400;color:var(--sub);font-size:13px;line-height:1.3}
 .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
 .quote{border-left:4px solid var(--tab);background:var(--paper);padding:10px 14px;margin:10px 0}
@@ -165,7 +166,7 @@ function arrange(items,sel,mode,textOf){let r=items.filter(it=>[...sel].every(k=
  if(mode==="kw")r.sort((a,b)=>hits(b)-hits(a)||a.no-b.no);else if(mode==="len")r.sort((a,b)=>textOf(b).length-textOf(a).length);else r.sort((a,b)=>a.no-b.no);return r}
 function vItems(name){const out=[];DATA.forEach(a=>a.voices.forEach(v=>{if(v.voice===name)out.push({no:a.no,response:v.response,keywords:v.keywords})}));return out}
 function renderV(){const v=VOICES[curV];
- $("vbtns").innerHTML=VOICES.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===curV}"><span class="av" style="background:${x[2]}">${x[1]}</span><span>${x[0]}<small>${vItems(x[0]).length}人が応答${ME&&ME.voices.some(m=>m.voice===x[0])?'<span class="me">・あなたも応答</span>':""}</small></span></button>`).join("");
+ $("vbtns").innerHTML=VOICES.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===curV}"><span class="av" style="background:${x[2]}">${x[1]}</span><span>${x[0]}<span class="vq">${x[3].replace(/<[^>]+>/g,"")}</span><small>${vItems(x[0]).length}人が応答${ME&&ME.voices.some(m=>m.voice===x[0])?'<span class="me">・あなたも応答</span>':""}</small></span></button>`).join("");
  $("vbtns").querySelectorAll("button").forEach(b=>b.onclick=()=>{curV=+b.dataset.i;selV.clear();renderV()});
  $("vquote").innerHTML=`<b>${v[0]}の声</b><br>${v[3]}`;
  const items=vItems(v[0]);chipRow($("kwV"),selV,items,renderV);
