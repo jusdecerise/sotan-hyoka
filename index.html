@@ -134,6 +134,7 @@ footer{padding:28px 0 60px;font-size:13px;color:var(--sub)}
 .fictbox b{color:var(--acc)}
 .prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 6px}
 .prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.seeall{display:block;margin:18px 0 0;max-width:560px;padding:12px 16px;border-radius:8px;background:var(--soft);border:1.5px solid var(--deep);color:var(--ink);text-decoration:none;font-size:15px}.seeall b{color:var(--deep)}
 .banner{background:var(--acc);color:#fff;padding:8px 0;font-size:14px}
 .banner .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 .banner button{font:inherit;font-weight:700;background:#fff;color:var(--acc);border:0;border-radius:6px;min-height:40px;padding:4px 14px;cursor:pointer}
@@ -161,6 +162,7 @@ footer{padding:28px 0 60px;font-size:13px;color:var(--sub)}
 </div></header>
 
 <div id="gate" class="wrap">
+<a class="seeall" href="kaitou/">授業で使う：<b>みんなの回答を見る</b>（課題に取り組んだ人は、自分の回答も一緒に表示されます）→</a>
 <div class="gatecard"><span class="tab">はじめに入力してください</span>
 <label class="f" for="sid">学籍番号</label><input type="text" id="sid" autocomplete="off" placeholder="例：25A1234567B">
 <label class="f" for="fac">学部</label>
@@ -180,7 +182,7 @@ footer{padding:28px 0 60px;font-size:13px;color:var(--sub)}
 <div id="app" hidden>
 <div class="banner" id="previewBar" hidden><div class="wrap"><span>問題を見るだけのモードです。入力した内容は保存されず、提出もできません。</span><button type="button" id="toGate">取り組みをはじめる</button></div></div>
 <nav class="steps" aria-label="課題の流れ"><div class="wrap">
-<div class="bar1"><span><b id="who"></b></span><span id="saveState" aria-live="polite">下書き未保存</span></div>
+<div class="bar1"><span><b id="who"></b>　<a href="kaitou/" style="color:var(--deep);font-weight:700">自分の回答とみんなの回答を見る →</a></span><span id="saveState" aria-live="polite">下書き未保存</span></div>
 <div class="bar1" style="padding-top:2px"><span id="progTxt">進み具合 0%</span></div>
 <div class="prog"><i id="progBar"></i></div>
 <div class="links" id="nav"><a href="#aim">ねらい</a><a href="#intro">サンプル野高校</a><a href="#first">最初の見立て</a><a href="#learn">学ぶ</a><a href="#s1">Step1</a><a href="#s2">Step2</a><a href="#wrapup">まとめ</a><a href="#submit">提出</a></div>
